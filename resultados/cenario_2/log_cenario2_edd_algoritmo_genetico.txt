@@ -1,0 +1,56 @@
+=== CONSTRUÇÃO: ESTRATÉGIA A (EDD + SETUP | peso=5.0) ===
+Passo 1: Selecionada 1ª OP pelo menor Due Date: OP01 (Família F1, d_j = 15.0h)
+Passo 2: Adicionada OP OP04 (Família F1, Score = 20.00)
+Passo 3: Adicionada OP OP07 (Família F1, Score = 28.00)
+Passo 4: Adicionada OP OP03 (Família F2, Score = 32.00)
+Passo 5: Adicionada OP OP05 (Família F2, Score = 25.00)
+Passo 6: Adicionada OP OP02 (Família F3, Score = 25.50)
+Passo 7: Adicionada OP OP06 (Família F3, Score = 30.00)
+Passo 8: Adicionada OP OP08 (Família F3, Score = 35.00)
+Passo 9: Adicionada OP OP11 (Família F3, Score = 42.00)
+Passo 10: Adicionada OP OP09 (Família F2, Score = 44.50)
+Passo 11: Adicionada OP OP12 (Família F2, Score = 38.00)
+Passo 12: Adicionada OP OP10 (Família F1, Score = 57.50)
+
+=== META-HEURÍSTICA: ALGORITMO GENÉTICO (P=100, pc=0.9, pm=0.3, cruzamento=PMX, elite=2, max_ger=2400, max_sem_melhora=600) ===
+Custo Inicial (indivíduo semente): R$ 24570.00
+Melhor da população inicial: R$ 24570.00 | população com 100 indivíduos distintos
+
+  [Geração 0009] NOVO MELHOR: R$ 24240.00 (-R$ 330.00)
+  [Geração 0011] NOVO MELHOR: R$ 24120.00 (-R$ 120.00)
+  [Geração 0012] NOVO MELHOR: R$ 22500.00 (-R$ 1620.00)
+  [Geração 0014] NOVO MELHOR: R$ 21570.00 (-R$ 930.00)
+  [Geração 0015] NOVO MELHOR: R$ 21210.00 (-R$ 360.00)
+  [Geração 0050] Melhor: R$ 21210.00 | média da população: R$ 36185.70 | 35 ger. sem melhora
+  [Geração 0100] Melhor: R$ 21210.00 | média da população: R$ 35424.00 | 85 ger. sem melhora
+  [Geração 0141] NOVO MELHOR: R$ 20790.00 (-R$ 420.00)
+  [Geração 0150] Melhor: R$ 20790.00 | média da população: R$ 37633.80 | 9 ger. sem melhora
+  [Geração 0200] Melhor: R$ 20790.00 | média da população: R$ 34540.50 | 59 ger. sem melhora
+  [Geração 0250] Melhor: R$ 20790.00 | média da população: R$ 34075.50 | 109 ger. sem melhora
+  [Geração 0300] Melhor: R$ 20790.00 | média da população: R$ 33811.80 | 159 ger. sem melhora
+  [Geração 0350] Melhor: R$ 20790.00 | média da população: R$ 35497.20 | 209 ger. sem melhora
+  [Geração 0400] Melhor: R$ 20790.00 | média da população: R$ 35986.20 | 259 ger. sem melhora
+  [Geração 0450] Melhor: R$ 20790.00 | média da população: R$ 37731.00 | 309 ger. sem melhora
+  [Geração 0500] Melhor: R$ 20790.00 | média da população: R$ 34699.20 | 359 ger. sem melhora
+  [Geração 0550] Melhor: R$ 20790.00 | média da população: R$ 36024.60 | 409 ger. sem melhora
+  [Geração 0600] Melhor: R$ 20790.00 | média da população: R$ 41331.30 | 459 ger. sem melhora
+  [Geração 0650] Melhor: R$ 20790.00 | média da população: R$ 35999.10 | 509 ger. sem melhora
+  [Geração 0700] Melhor: R$ 20790.00 | média da população: R$ 34353.00 | 559 ger. sem melhora
+
+Fim do Algoritmo Genético (max_ger_sem_melhora): Melhor custo = R$ 20790.00 | 741 gerações | melhor na geração 141 | clones descartados: 0 | avaliações: 72718
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_2.csv
+Construtiva: Estratégia A (EDD + Setup)
+Refinamento: Algoritmo Genetico (PMX + Mutação por Inserção)
+Custo Inicial: R$ 24570.00
+Custo Final: R$ 20790.00
+Redução %: 15.38%
+Tempo Execução: 0.5655 s
+Iterações: 72718
+Gerações: 741 (melhor na 141)
+Sequência: OP01 -> OP04 -> OP07 -> OP02 -> OP03 -> OP05 -> OP12 -> OP09 -> OP06 -> OP08 -> OP11 -> OP10
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_2/gantt_cenario2_edd_algoritmo_genetico.png
+Semente: 1
+=================================================================

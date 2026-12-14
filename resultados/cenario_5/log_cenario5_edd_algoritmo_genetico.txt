@@ -1,0 +1,92 @@
+=== CONSTRUÇÃO: ESTRATÉGIA A (EDD + SETUP | peso=5.0) ===
+Passo 1: Selecionada 1ª OP pelo menor Due Date: OP07 (Família F1, d_j = 20.0h)
+Passo 2: Adicionada OP OP01 (Família F1, Score = 25.00)
+Passo 3: Adicionada OP OP04 (Família F1, Score = 35.00)
+Passo 4: Adicionada OP OP03 (Família F2, Score = 50.00)
+Passo 5: Adicionada OP OP06 (Família F2, Score = 50.00)
+Passo 6: Adicionada OP OP09 (Família F2, Score = 65.00)
+Passo 7: Adicionada OP OP12 (Família F2, Score = 70.00)
+Passo 8: Adicionada OP OP13 (Família F1, Score = 77.50)
+Passo 9: Adicionada OP OP16 (Família F1, Score = 75.00)
+Passo 10: Adicionada OP OP10 (Família F1, Score = 80.00)
+Passo 11: Adicionada OP OP15 (Família F2, Score = 95.00)
+Passo 12: Adicionada OP OP18 (Família F2, Score = 95.00)
+Passo 13: Adicionada OP OP02 (Família F3, Score = 97.50)
+Passo 14: Adicionada OP OP11 (Família F3, Score = 100.00)
+Passo 15: Adicionada OP OP05 (Família F3, Score = 110.00)
+Passo 16: Adicionada OP OP08 (Família F3, Score = 120.00)
+Passo 17: Adicionada OP OP19 (Família F1, Score = 125.00)
+Passo 18: Adicionada OP OP14 (Família F3, Score = 145.00)
+Passo 19: Adicionada OP OP17 (Família F3, Score = 140.00)
+Passo 20: Adicionada OP OP20 (Família F3, Score = 150.00)
+
+=== META-HEURÍSTICA: ALGORITMO GENÉTICO (P=100, pc=0.9, pm=0.3, cruzamento=PMX, elite=2, max_ger=4000, max_sem_melhora=1000) ===
+Custo Inicial (indivíduo semente): R$ 111960.00
+Melhor da população inicial: R$ 66810.00 | população com 100 indivíduos distintos
+
+  [Geração 0005] NOVO MELHOR: R$ 66270.00 (-R$ 540.00)
+  [Geração 0008] NOVO MELHOR: R$ 58080.00 (-R$ 8190.00)
+  [Geração 0012] NOVO MELHOR: R$ 56520.00 (-R$ 1560.00)
+  [Geração 0013] NOVO MELHOR: R$ 54930.00 (-R$ 1590.00)
+  [Geração 0014] NOVO MELHOR: R$ 54420.00 (-R$ 510.00)
+  [Geração 0016] NOVO MELHOR: R$ 53280.00 (-R$ 1140.00)
+  [Geração 0022] NOVO MELHOR: R$ 52830.00 (-R$ 450.00)
+  [Geração 0026] NOVO MELHOR: R$ 51360.00 (-R$ 1470.00)
+  [Geração 0030] NOVO MELHOR: R$ 51300.00 (-R$ 60.00)
+  [Geração 0032] NOVO MELHOR: R$ 51210.00 (-R$ 90.00)
+  [Geração 0036] NOVO MELHOR: R$ 51180.00 (-R$ 30.00)
+  [Geração 0037] NOVO MELHOR: R$ 50580.00 (-R$ 600.00)
+  [Geração 0038] NOVO MELHOR: R$ 49920.00 (-R$ 660.00)
+  [Geração 0039] NOVO MELHOR: R$ 48660.00 (-R$ 1260.00)
+  [Geração 0040] NOVO MELHOR: R$ 47340.00 (-R$ 1320.00)
+  [Geração 0044] NOVO MELHOR: R$ 45990.00 (-R$ 1350.00)
+  [Geração 0050] Melhor: R$ 45990.00 | média da população: R$ 69555.90 | 6 ger. sem melhora
+  [Geração 0064] NOVO MELHOR: R$ 45810.00 (-R$ 180.00)
+  [Geração 0100] Melhor: R$ 45810.00 | média da população: R$ 65335.20 | 36 ger. sem melhora
+  [Geração 0111] NOVO MELHOR: R$ 45540.00 (-R$ 270.00)
+  [Geração 0150] Melhor: R$ 45540.00 | média da população: R$ 67962.00 | 39 ger. sem melhora
+  [Geração 0191] NOVO MELHOR: R$ 45480.00 (-R$ 60.00)
+  [Geração 0200] Melhor: R$ 45480.00 | média da população: R$ 68516.70 | 9 ger. sem melhora
+  [Geração 0218] NOVO MELHOR: R$ 45330.00 (-R$ 150.00)
+  [Geração 0250] Melhor: R$ 45330.00 | média da população: R$ 67992.00 | 32 ger. sem melhora
+  [Geração 0300] Melhor: R$ 45330.00 | média da população: R$ 69746.40 | 82 ger. sem melhora
+  [Geração 0304] NOVO MELHOR: R$ 45120.00 (-R$ 210.00)
+  [Geração 0317] NOVO MELHOR: R$ 44460.00 (-R$ 660.00)
+  [Geração 0350] Melhor: R$ 44460.00 | média da população: R$ 62939.10 | 33 ger. sem melhora
+  [Geração 0400] Melhor: R$ 44460.00 | média da população: R$ 62110.20 | 83 ger. sem melhora
+  [Geração 0450] Melhor: R$ 44460.00 | média da população: R$ 65514.00 | 133 ger. sem melhora
+  [Geração 0500] Melhor: R$ 44460.00 | média da população: R$ 63296.40 | 183 ger. sem melhora
+  [Geração 0550] Melhor: R$ 44460.00 | média da população: R$ 70610.40 | 233 ger. sem melhora
+  [Geração 0600] Melhor: R$ 44460.00 | média da população: R$ 62575.50 | 283 ger. sem melhora
+  [Geração 0650] Melhor: R$ 44460.00 | média da população: R$ 63646.50 | 333 ger. sem melhora
+  [Geração 0700] Melhor: R$ 44460.00 | média da população: R$ 64061.40 | 383 ger. sem melhora
+  [Geração 0750] Melhor: R$ 44460.00 | média da população: R$ 62774.10 | 433 ger. sem melhora
+  [Geração 0800] Melhor: R$ 44460.00 | média da população: R$ 64621.50 | 483 ger. sem melhora
+  [Geração 0850] Melhor: R$ 44460.00 | média da população: R$ 67614.00 | 533 ger. sem melhora
+  [Geração 0900] Melhor: R$ 44460.00 | média da população: R$ 63873.60 | 583 ger. sem melhora
+  [Geração 0950] Melhor: R$ 44460.00 | média da população: R$ 65320.80 | 633 ger. sem melhora
+  [Geração 1000] Melhor: R$ 44460.00 | média da população: R$ 63229.80 | 683 ger. sem melhora
+  [Geração 1050] Melhor: R$ 44460.00 | média da população: R$ 61502.10 | 733 ger. sem melhora
+  [Geração 1100] Melhor: R$ 44460.00 | média da população: R$ 66229.20 | 783 ger. sem melhora
+  [Geração 1150] Melhor: R$ 44460.00 | média da população: R$ 65332.20 | 833 ger. sem melhora
+  [Geração 1200] Melhor: R$ 44460.00 | média da população: R$ 60418.20 | 883 ger. sem melhora
+  [Geração 1250] Melhor: R$ 44460.00 | média da população: R$ 64211.10 | 933 ger. sem melhora
+  [Geração 1300] Melhor: R$ 44460.00 | média da população: R$ 64604.40 | 983 ger. sem melhora
+
+Fim do Algoritmo Genético (max_ger_sem_melhora): Melhor custo = R$ 44460.00 | 1317 gerações | melhor na geração 317 | clones descartados: 0 | avaliações: 129166
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_5.csv
+Construtiva: Estratégia A (EDD + Setup)
+Refinamento: Algoritmo Genetico (PMX + Mutação por Inserção)
+Custo Inicial: R$ 111960.00
+Custo Final: R$ 44460.00
+Redução %: 60.29%
+Tempo Execução: 1.6217 s
+Iterações: 129166
+Gerações: 1317 (melhor na 317)
+Sequência: OP01 -> OP09 -> OP07 -> OP03 -> OP04 -> OP06 -> OP16 -> OP12 -> OP13 -> OP15 -> OP10 -> OP02 -> OP18 -> OP11 -> OP19 -> OP05 -> OP08 -> OP14 -> OP17 -> OP20
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_5/gantt_cenario5_edd_algoritmo_genetico.png
+Semente: 1
+=================================================================

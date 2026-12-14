@@ -1,0 +1,7 @@
+comparacao,cenario,AG_melhor,outro_melhor,empates,dif_media_rpd_AG_menos_outro,W_mais,p_exato
+AG_RCL x BT_RCL,3,0,25,5,1.53394,325,5.96046e-08
+AG_RCL x BT_RCL,4,0,21,9,3.94493,231,9.53674e-07
+AG_RCL x BT_RCL,5,0,18,12,1.93207,171,7.62939e-06
+AG_RCL x SA_RCL,3,2,25,3,1.23091,356,7.15256e-06
+AG_RCL x SA_RCL,4,5,19,6,2.08577,239.5,0.00890326
+AG_RCL x SA_RCL,5,4,15,11,0.991903,138,0.0848961

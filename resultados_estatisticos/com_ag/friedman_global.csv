@@ -1,0 +1,3 @@
+resposta,N_blocos,k,chi2,p,F_ID,p_ID,q_nemenyi,CD,posto_GRASP_a0.3,posto_GRASP_a0.7,posto_SA_EDD,posto_SA_RCL,posto_BT_EDD,posto_BT_RCL,posto_AG_EDD,posto_AG_RCL
+RPD médio,5,8,26.0822,0.000486917,11.6989,7.29196e-07,3.03088,4.69542,3.3,2.9,6.5,7.3,2.9,2.9,5.3,4.9
+tempo médio (s),5,8,29.6667,0.0001093,22.25,7.33218e-10,3.03088,4.69542,6.6,7.6,1.6,2.2,3.2,3,6,5.8

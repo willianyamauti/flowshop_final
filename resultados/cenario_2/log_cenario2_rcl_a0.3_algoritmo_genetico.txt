@@ -1,0 +1,65 @@
+=== CONSTRUÇÃO: ESTRATÉGIA B (PARCIALMENTE GULOSA - RCL alpha=0.3) ===
+Passo 1: C_min=R$1260.00, C_max=R$5940.00, Limite RCL=R$2664.00 | Tamanho RCL=4 | Escolhida: OP02
+Passo 2: C_min=R$1710.00, C_max=R$7200.00, Limite RCL=R$3357.00 | Tamanho RCL=3 | Escolhida: OP03
+Passo 3: C_min=R$3150.00, C_max=R$7290.00, Limite RCL=R$4392.00 | Tamanho RCL=1 | Escolhida: OP04
+Passo 4: C_min=R$3330.00, C_max=R$7350.00, Limite RCL=R$4536.00 | Tamanho RCL=4 | Escolhida: OP07
+Passo 5: C_min=R$4620.00, C_max=R$9420.00, Limite RCL=R$6060.00 | Tamanho RCL=4 | Escolhida: OP05
+Passo 6: C_min=R$4620.00, C_max=R$14520.00, Limite RCL=R$7590.00 | Tamanho RCL=6 | Escolhida: OP10
+Passo 7: C_min=R$6510.00, C_max=R$17550.00, Limite RCL=R$9822.00 | Tamanho RCL=4 | Escolhida: OP08
+Passo 8: C_min=R$9150.00, C_max=R$27150.00, Limite RCL=R$14550.00 | Tamanho RCL=2 | Escolhida: OP12
+Passo 9: C_min=R$15450.00, C_max=R$32850.00, Limite RCL=R$20670.00 | Tamanho RCL=2 | Escolhida: OP09
+Passo 10: C_min=R$24750.00, C_max=R$42150.00, Limite RCL=R$29970.00 | Tamanho RCL=1 | Escolhida: OP11
+Passo 11: C_min=R$37350.00, C_max=R$48750.00, Limite RCL=R$40770.00 | Tamanho RCL=1 | Escolhida: OP06
+Passo 12: C_min=R$63150.00, C_max=R$63150.00, Limite RCL=R$63150.00 | Tamanho RCL=1 | Escolhida: OP01
+
+=== META-HEURÍSTICA: ALGORITMO GENÉTICO (P=100, pc=0.9, pm=0.3, cruzamento=PMX, elite=2, max_ger=2400, max_sem_melhora=600) ===
+Custo Inicial (indivíduo semente): R$ 63150.00
+Melhor da população inicial: R$ 48240.00 | população com 100 indivíduos distintos
+
+  [Geração 0001] NOVO MELHOR: R$ 47940.00 (-R$ 300.00)
+  [Geração 0002] NOVO MELHOR: R$ 41940.00 (-R$ 6000.00)
+  [Geração 0003] NOVO MELHOR: R$ 39240.00 (-R$ 2700.00)
+  [Geração 0006] NOVO MELHOR: R$ 36180.00 (-R$ 3060.00)
+  [Geração 0007] NOVO MELHOR: R$ 31170.00 (-R$ 5010.00)
+  [Geração 0008] NOVO MELHOR: R$ 28920.00 (-R$ 2250.00)
+  [Geração 0015] NOVO MELHOR: R$ 28350.00 (-R$ 570.00)
+  [Geração 0017] NOVO MELHOR: R$ 25440.00 (-R$ 2910.00)
+  [Geração 0018] NOVO MELHOR: R$ 23100.00 (-R$ 2340.00)
+  [Geração 0022] NOVO MELHOR: R$ 22740.00 (-R$ 360.00)
+  [Geração 0023] NOVO MELHOR: R$ 21570.00 (-R$ 1170.00)
+  [Geração 0025] NOVO MELHOR: R$ 21210.00 (-R$ 360.00)
+  [Geração 0050] Melhor: R$ 21210.00 | média da população: R$ 33892.20 | 25 ger. sem melhora
+  [Geração 0100] Melhor: R$ 21210.00 | média da população: R$ 36792.60 | 75 ger. sem melhora
+  [Geração 0150] Melhor: R$ 21210.00 | média da população: R$ 35361.90 | 125 ger. sem melhora
+  [Geração 0200] Melhor: R$ 21210.00 | média da população: R$ 35683.50 | 175 ger. sem melhora
+  [Geração 0204] NOVO MELHOR: R$ 20790.00 (-R$ 420.00)
+  [Geração 0250] Melhor: R$ 20790.00 | média da população: R$ 36392.10 | 46 ger. sem melhora
+  [Geração 0300] Melhor: R$ 20790.00 | média da população: R$ 33883.50 | 96 ger. sem melhora
+  [Geração 0350] Melhor: R$ 20790.00 | média da população: R$ 38475.90 | 146 ger. sem melhora
+  [Geração 0400] Melhor: R$ 20790.00 | média da população: R$ 32980.20 | 196 ger. sem melhora
+  [Geração 0450] Melhor: R$ 20790.00 | média da população: R$ 34701.90 | 246 ger. sem melhora
+  [Geração 0500] Melhor: R$ 20790.00 | média da população: R$ 36127.50 | 296 ger. sem melhora
+  [Geração 0550] Melhor: R$ 20790.00 | média da população: R$ 34461.60 | 346 ger. sem melhora
+  [Geração 0600] Melhor: R$ 20790.00 | média da população: R$ 33811.50 | 396 ger. sem melhora
+  [Geração 0650] Melhor: R$ 20790.00 | média da população: R$ 37164.90 | 446 ger. sem melhora
+  [Geração 0700] Melhor: R$ 20790.00 | média da população: R$ 35868.60 | 496 ger. sem melhora
+  [Geração 0750] Melhor: R$ 20790.00 | média da população: R$ 34114.80 | 546 ger. sem melhora
+  [Geração 0800] Melhor: R$ 20790.00 | média da população: R$ 37117.20 | 596 ger. sem melhora
+
+Fim do Algoritmo Genético (max_ger_sem_melhora): Melhor custo = R$ 20790.00 | 804 gerações | melhor na geração 204 | clones descartados: 0 | avaliações: 78892
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_2.csv
+Construtiva: Estratégia B (Parcialmente Gulosa RCL alpha=0.3)
+Refinamento: Algoritmo Genetico (PMX + Mutação por Inserção)
+Custo Inicial: R$ 63150.00
+Custo Final: R$ 20790.00
+Redução %: 67.08%
+Tempo Execução: 0.6907 s
+Iterações: 78892
+Gerações: 804 (melhor na 204)
+Sequência: OP01 -> OP04 -> OP07 -> OP02 -> OP03 -> OP05 -> OP12 -> OP09 -> OP06 -> OP08 -> OP11 -> OP10
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_2/gantt_cenario2_rcl_a0.3_algoritmo_genetico.png
+Semente: 1
+=================================================================

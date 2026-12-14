@@ -1,0 +1,42 @@
+=== CONSTRUÇÃO: ESTRATÉGIA A (EDD + SETUP | peso=5.0) ===
+Passo 1: Selecionada 1ª OP pelo menor Due Date: OP02 (Família F2, d_j = 18.0h)
+Passo 2: Adicionada OP OP05 (Família F2, Score = 25.00)
+Passo 3: Adicionada OP OP08 (Família F2, Score = 28.00)
+Passo 4: Adicionada OP OP01 (Família F1, Score = 39.50)
+Passo 5: Adicionada OP OP03 (Família F1, Score = 30.00)
+Passo 6: Adicionada OP OP07 (Família F1, Score = 35.00)
+Passo 7: Adicionada OP OP04 (Família F3, Score = 55.00)
+Passo 8: Adicionada OP OP06 (Família F3, Score = 45.00)
+
+=== META-HEURÍSTICA: ALGORITMO GENÉTICO (P=100, pc=0.9, pm=0.3, cruzamento=PMX, elite=2, max_ger=1600, max_sem_melhora=400) ===
+Custo Inicial (indivíduo semente): R$ 15300.00
+Melhor da população inicial: R$ 9090.00 | população com 100 indivíduos distintos
+
+  [Geração 0001] NOVO MELHOR: R$ 8760.00 (-R$ 330.00)
+  [Geração 0004] NOVO MELHOR: R$ 7920.00 (-R$ 840.00)
+  [Geração 0050] Melhor: R$ 7920.00 | média da população: R$ 15375.60 | 46 ger. sem melhora
+  [Geração 0100] Melhor: R$ 7920.00 | média da população: R$ 14575.80 | 96 ger. sem melhora
+  [Geração 0150] Melhor: R$ 7920.00 | média da população: R$ 14776.50 | 146 ger. sem melhora
+  [Geração 0200] Melhor: R$ 7920.00 | média da população: R$ 15438.90 | 196 ger. sem melhora
+  [Geração 0250] Melhor: R$ 7920.00 | média da população: R$ 14986.50 | 246 ger. sem melhora
+  [Geração 0300] Melhor: R$ 7920.00 | média da população: R$ 14583.30 | 296 ger. sem melhora
+  [Geração 0350] Melhor: R$ 7920.00 | média da população: R$ 15480.00 | 346 ger. sem melhora
+  [Geração 0400] Melhor: R$ 7920.00 | média da população: R$ 14544.60 | 396 ger. sem melhora
+
+Fim do Algoritmo Genético (max_ger_sem_melhora): Melhor custo = R$ 7920.00 | 404 gerações | melhor na geração 4 | clones descartados: 0 | avaliações: 39692
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_1.csv
+Construtiva: Estratégia A (EDD + Setup)
+Refinamento: Algoritmo Genetico (PMX + Mutação por Inserção)
+Custo Inicial: R$ 15300.00
+Custo Final: R$ 7920.00
+Redução %: 48.24%
+Tempo Execução: 0.2639 s
+Iterações: 39692
+Gerações: 404 (melhor na 4)
+Sequência: OP07 -> OP02 -> OP01 -> OP08 -> OP05 -> OP03 -> OP04 -> OP06
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_1/gantt_cenario1_edd_algoritmo_genetico.png
+Semente: 1
+=================================================================

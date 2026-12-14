@@ -1,0 +1,28 @@
+cenario,metodo,teste,estatistica,p,obs
+3,GRASP_a0.3,Shapiro-Wilk,0.577439,0.000000,normalidade rejeitada
+3,GRASP_a0.7,Shapiro-Wilk,0.623559,0.000000,normalidade rejeitada
+3,SA_EDD,Shapiro-Wilk,0.557417,0.000000,normalidade rejeitada
+3,SA_RCL,Shapiro-Wilk,0.541657,0.000000,normalidade rejeitada
+3,BT_EDD,Shapiro-Wilk,,,constante (todas as 30 execuções com RPD = 0.00%)
+3,BT_RCL,Shapiro-Wilk,,,constante (todas as 30 execuções com RPD = 0.00%)
+3,AG_EDD,Shapiro-Wilk,0.862284,0.001133,normalidade rejeitada
+3,AG_RCL,Shapiro-Wilk,0.861928,0.001113,normalidade rejeitada
+3,todos,Brown-Forsythe,6.003643,0.000002,variâncias diferentes
+4,GRASP_a0.3,Shapiro-Wilk,0.749918,0.000009,normalidade rejeitada
+4,GRASP_a0.7,Shapiro-Wilk,0.861648,0.001098,normalidade rejeitada
+4,SA_EDD,Shapiro-Wilk,0.702230,0.000002,normalidade rejeitada
+4,SA_RCL,Shapiro-Wilk,0.703253,0.000002,normalidade rejeitada
+4,BT_EDD,Shapiro-Wilk,,,constante (todas as 30 execuções com RPD = 0.00%)
+4,BT_RCL,Shapiro-Wilk,,,constante (todas as 30 execuções com RPD = 0.00%)
+4,AG_EDD,Shapiro-Wilk,0.795928,0.000055,normalidade rejeitada
+4,AG_RCL,Shapiro-Wilk,0.882231,0.003173,normalidade rejeitada
+4,todos,Brown-Forsythe,9.236567,0.000000,variâncias diferentes
+5,GRASP_a0.3,Shapiro-Wilk,0.485924,0.000000,normalidade rejeitada
+5,GRASP_a0.7,Shapiro-Wilk,0.659738,0.000000,normalidade rejeitada
+5,SA_EDD,Shapiro-Wilk,0.510915,0.000000,normalidade rejeitada
+5,SA_RCL,Shapiro-Wilk,0.541370,0.000000,normalidade rejeitada
+5,BT_EDD,Shapiro-Wilk,,,constante (todas as 30 execuções com RPD = 0.00%)
+5,BT_RCL,Shapiro-Wilk,,,constante (todas as 30 execuções com RPD = 0.00%)
+5,AG_EDD,Shapiro-Wilk,0.814207,0.000120,normalidade rejeitada
+5,AG_RCL,Shapiro-Wilk,0.841349,0.000411,normalidade rejeitada
+5,todos,Brown-Forsythe,6.969721,0.000000,variâncias diferentes

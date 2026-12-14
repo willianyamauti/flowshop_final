@@ -1,6 +1,12 @@
 # Relatório Técnico: Otimização de Sequenciamento em Flowshop Permutacional com Setup Dependente de Família
 
-**Versão consolidada.** Esta versão integra o relatório anterior (`relatorio_grasp_sa.md`, mantido inalterado como histórico), a meta-heurística Busca Tabu, a análise estatística com replicações e as correções apontadas pela revisão técnica independente. O detalhamento completo da etapa final está em `relatorio_busca_tabu_estatistica.md`.
+**Versão consolidada (v2).** Esta versão integra:
+- o relatório anterior (`relatorio_grasp_sa.md`, mantido inalterado como histórico);
+- as meta-heurísticas **Busca Tabu** e **Algoritmo Genético**;
+- a análise estatística com replicações dos 8 métodos;
+- as correções apontadas pela revisão técnica independente.
+
+O detalhamento de cada etapa está em `relatorio_busca_tabu_estatistica.md` e em `relatorio_algoritmo_genetico_estatistica.md`. A versão anterior deste consolidado, sem o AG, está em `relatorio_final_v1_sem_AG.md`.
 
 ---
 
@@ -8,7 +14,7 @@
 
 Este relatório trata do sequenciamento de ordens de produção (OPs) em um **Flowshop Permutacional** com 4 máquinas ($M_1$ a $M_4$) e tempo de preparação (*setup*) dependente da família do produto ($F_1$, $F_2$, $F_3$). O objetivo é minimizar o custo total de **atrasos** e **antecipações** (estoque).
 
-Foram avaliados seis métodos sobre cinco cenários com 8, 12, 15, 25 e 20 OPs, mais um método exato de referência:
+Foram avaliados oito métodos sobre cinco cenários com 8, 12, 15, 25 e 20 OPs, mais um método exato de referência:
 
 1. **Branch-and-Bound Combinatório Exato** (referência), inicializado com *warm start* VND;
 2. **GRASP** com α = 0,3 e busca local VND;
@@ -16,15 +22,18 @@ Foram avaliados seis métodos sobre cinco cenários com 8, 12, 15, 25 e 20 OPs, 
 4. **Simulated Annealing (SA)** auto-calibrado partindo da construtiva **EDD + Setup**;
 5. **SA** partindo da construtiva **Parcialmente Gulosa (RCL, α = 0,3)**;
 6. **Busca Tabu (BT)** partindo da EDD + Setup;
-7. **Busca Tabu** partindo da RCL (α = 0,3).
+7. **Busca Tabu** partindo da RCL (α = 0,3);
+8. **Algoritmo Genético (AG)** com população semeada pela EDD + Setup;
+9. **Algoritmo Genético** com população semeada pela RCL (α = 0,3).
 
 **Principais resultados:**
 
 - **Ótimos certificados.** Com limite de 9.000 s, o B&B certificou o ótimo nos cinco cenários (Gap = 0,00%), explorando 201.666.064 nós em 2.143,91 s acumulados. O "ótimo" vale entre os cronogramas semiativos, hipótese explicitada na §2.3.
-- **Comparação com replicações.** Para comparar os métodos estocásticos com rigor, cada um foi executado **30 vezes por cenário** com sementes controladas (900 execuções), e os resultados foram analisados com testes de hipótese não paramétricos.
+- **Comparação com replicações.** Para comparar os métodos estocásticos com rigor, cada um foi executado **30 vezes por cenário** com sementes controladas (1.200 execuções), e os resultados foram analisados com testes de hipótese não paramétricos.
 - **Busca Tabu × GRASP.** A BT atingiu o ótimo em **300 de 300** execuções. Teve desempenho idêntico ao do GRASP em qualidade (sem diferença estatística em nenhum cenário) e foi **significativamente mais rápida** que ele nos cinco cenários: cerca de 5×, 20× e 11× nos cenários 3, 4 e 5.
 - **SA.** Com a calibração atual, o SA é o mais rápido, mas é significativamente pior que BT e GRASP nos cenários 2 a 5.
-- **Mesmo tempo para todos.** Com o mesmo tempo, a vantagem do GRASP sobre o SA desaparece e a BT se mantém em 100% de acerto. Com metade do tempo dado aos demais, a BT ainda os supera nos cenários 3 e 4. A partir de 150 permutações aleatórias, a BT sempre chegou ao ótimo.
+- **Algoritmo Genético.** Atingiu o ótimo em 119/150 (EDD) e 113/150 (RCL) execuções. É significativamente melhor que o SA nos cenários 2, 4 e 5 e pior que BT e GRASP no cenário 3. É 2 a 3 vezes mais lento que a BT.
+- **Mesmo tempo para todos.** Com o mesmo tempo, a vantagem do GRASP sobre o SA desaparece e a BT se mantém em 100% de acerto. **O AG fica em último** (26–30 de 90). Com metade do tempo dado aos demais, a BT ainda os supera nos cenários 3 e 4. A partir de 150 permutações aleatórias, a BT sempre chegou ao ótimo.
 - **Recomendação:** **Busca Tabu** como motor da programação diária (partida EDD + Setup) e o **B&B** como ferramenta de auditoria e certificação.
 
 ---
@@ -115,6 +124,28 @@ A Busca Tabu (Glover, 1989; 1990) move-se a cada iteração para o **melhor vizi
 - **Trajetória:** idêntica à de uma versão ingênua escrita do zero pelo revisor, em 42 de 42 instâncias.
 - **Força bruta:** no cenário 1 (8! permutações), a BT encontrou o ótimo em 10 de 10 sementes.
 
+### 3.4.1 Algoritmo Genético (novo método)
+
+O AG (Holland, 1975; Goldberg, 1989) evolui uma **população** de sequências por seleção, cruzamento e mutação. A versão implementada segue a literatura do flowshop permutacional (Reeves, 1995; Ruiz, Maroto & Alcaraz, 2006):
+
+| Componente | Escolha |
+| :--- | :--- |
+| Representação | Permutação das OPs |
+| População (P = 100) | 1 indivíduo semente (EDD ou RCL), 25% gerados pela RCL (α = 0,3) e o restante aleatório, sem repetições |
+| Seleção | Torneio binário |
+| Cruzamento (pc = 0,9) | PMX (Goldberg & Lingle, 1985), que preserva a posição absoluta das OPs; no piloto, foi muito superior ao OX (RPD de 0,9–4,8% contra 9,2–9,4%) |
+| Mutação (pm = 0,3) | Inserção |
+| Substituição | Geracional, com elitismo dos 2 melhores e rejeição de clones |
+| Parada | 200n gerações ou 50n gerações sem melhora (ou limite de tempo) |
+
+O AG não usa busca local; é um AG "puro". A implementação passou por 32 verificações:
+- os operadores conferem com os exemplos de livro-texto de Eiben & Smith;
+- 20.000 testes de propriedade, sem erros;
+- elitismo, ausência de clones e reprodutibilidade conferidos;
+- no cenário 1, chegou ao ótimo da força bruta em 10 de 10 sementes.
+
+O piloto, em 2 rodadas e 300 execuções, escolheu P = 100 e pm = 0,3. A configuração P = 200 deu 70% de acerto contra 60%, mas com o dobro do tempo.
+
 ### 3.5 Método exato: Branch-and-Bound combinatório
 
 Em lugar da formulação MILP com constantes *Big-M*, foi implementado um **Branch-and-Bound combinatório** em profundidade:
@@ -153,6 +184,8 @@ $$\text{RPD (\%)} = \frac{C_{\text{método}} - C_{\text{ótimo}}}{C_{\text{ótim
 | **RCL (α = 0,3) + Busca Tabu** | **R$ 31.356,00** | **0,00%** | **0,00%** | **5 / 5** |
 | EDD + Simulated Annealing | R$ 32.130,00 | $1,87\%$ | $7,46\%$ | 3 / 5 |
 | RCL (α = 0,3) + Simulated Annealing | R$ 33.384,00 | $4,79\%$ | $13,52\%$ | 2 / 5 |
+| EDD + Algoritmo Genético | R$ 31.356,00 | $0,00\%$ | $0,00\%$ | 5 / 5 |
+| RCL (α = 0,3) + Algoritmo Genético | R$ 32.130,00 | $1,87\%$ | $7,89\%$ | 3 / 5 |
 
 Uma única execução não mede a variabilidade de um método estocástico. A §5 mostra, por exemplo, que o GRASP α = 0,3 não atinge sempre o ótimo do cenário 3, e que a execução única do SA-EDD no cenário 5 foi favorável: ele atinge esse ótimo em só 23% das replicações.
 
@@ -162,7 +195,7 @@ O B&B certificou o ótimo quase instantaneamente:
 - **Cenário 1:** ótimo de R$ 7.920,00 em 0,0133 s (364 nós).
 - **Cenário 2:** ótimo de R$ 20.790,00 em 0,9050 s (116.746 nós).
 
-Na execução única, todas as variantes de GRASP, SA e Busca Tabu atingiram esses ótimos.
+Na execução única, todas as variantes de GRASP, SA, Busca Tabu e AG atingiram esses ótimos.
 
 ### 4.3 Cenário 3 (15 OPs)
 
@@ -177,8 +210,10 @@ O B&B explorou **111.037.962 nós** em **1.029,23 s**, reduzindo o custo do *war
 | **RCL (α = 0,3) + Busca Tabu** ¹ | R$ 59.490,00 | **R$ 42.570,00** | **0,00%** | $0,4261$ | $80.668$ |
 | EDD + Simulated Annealing | R$ 86.490,00 | R$ 43.380,00 | $1,90\%$ | $0,1342$ | $6.750$ |
 | RCL (α = 0,3) + Simulated Annealing | R$ 53.730,00 | R$ 43.470,00 | $2,11\%$ | $0,1371$ | $6.750$ |
+| EDD + Algoritmo Genético ¹ | R$ 86.490,00 | **R$ 42.570,00** | **0,00%** | $0,8769$ | $87.810$ |
+| RCL (α = 0,3) + Algoritmo Genético ¹ | R$ 59.490,00 | R$ 43.200,00 | $1,48\%$ | $0,9602$ | $90.162$ |
 
-¹ Busca Tabu com semente 1, medida em outra máquina. Uma avaliação da BT é incremental e custa no máximo cerca de 70% de uma avaliação completa.
+¹ Busca Tabu e AG com semente 1, medidos em outra máquina. Uma avaliação da BT é incremental e custa no máximo cerca de 70% de uma avaliação completa.
 
 * **Sequência ótima (Cenário 3):** `OP08 -> OP13 -> OP03 -> OP07 -> OP09 -> OP01 -> OP05 -> OP04 -> OP12 -> OP02 -> OP10 -> OP15 -> OP11 -> OP06 -> OP14`.
 
@@ -195,6 +230,8 @@ A estrutura de prazos e famílias do Cenário 4 favoreceu uma poda agressiva: o 
 | **RCL (α = 0,3) + Busca Tabu** ¹ | R$ 153.450,00 | **R$ 41.040,00** | **0,00%** | $1,6131$ | $383.292$ |
 | EDD + Simulated Annealing | R$ 151.110,00 | R$ 44.100,00 | $7,46\%$ | $0,1937$ | $6.750$ |
 | RCL (α = 0,3) + Simulated Annealing | R$ 91.620,00 | R$ 46.590,00 | $13,52\%$ | $0,2142$ | $6.750$ |
+| EDD + Algoritmo Genético ¹ | R$ 151.110,00 | **R$ 41.040,00** | **0,00%** | $2,2409$ | $164.838$ |
+| RCL (α = 0,3) + Algoritmo Genético ¹ | R$ 153.450,00 | R$ 44.280,00 | $7,89\%$ | $2,0330$ | $159.448$ |
 
 * **Sequência ótima (Cenário 4):** `OP02 -> OP01 -> OP12 -> OP04 -> OP03 -> OP05 -> OP07 -> OP09 -> OP13 -> OP06 -> OP10 -> OP08 -> OP11 -> OP16 -> OP14 -> OP19 -> OP15 -> OP20 -> OP17 -> OP22 -> OP18 -> OP23 -> OP21 -> OP25 -> OP24`.
 
@@ -210,11 +247,13 @@ Com maior conflito entre as datas de entrega, o B&B explorou **87.786.129 nós**
 | **RCL (α = 0,7) + GRASP** | R$ 223.470,00 | **R$ 44.460,00** | **0,00%** | $33,9998$ | $1.509.627$ |
 | **EDD + Busca Tabu** ¹ | R$ 111.960,00 | **R$ 44.460,00** | **0,00%** | $0,9676$ | $212.382$ |
 | **RCL (α = 0,3) + Busca Tabu** ¹ | R$ 128.610,00 | **R$ 44.460,00** | **0,00%** | $1,5975$ | $338.238$ |
+| **EDD + Algoritmo Genético** ¹ | R$ 111.960,00 | **R$ 44.460,00** | **0,00%** | $1,6217$ | $129.166$ |
+| **RCL (α = 0,3) + Algoritmo Genético** ¹ | R$ 128.610,00 | **R$ 44.460,00** | **0,00%** | $2,5074$ | $229.910$ |
 | RCL (α = 0,3) + Simulated Annealing | R$ 88.470,00 | R$ 48.150,00 | $8,30\%$ | $0,1750$ | $6.750$ |
 
 * **Sequência ótima (Cenário 5):** `OP01 -> OP09 -> OP07 -> OP03 -> OP04 -> OP06 -> OP16 -> OP12 -> OP13 -> OP15 -> OP10 -> OP02 -> OP18 -> OP11 -> OP19 -> OP05 -> OP08 -> OP14 -> OP17 -> OP20`.
 
-As tabelas comparativas (`resultados/cenario_N/tabela_comparativa_cenario_N.png`) e os gráficos de Gantt da Busca Tabu foram gerados no formato original do projeto.
+As tabelas comparativas (`resultados/cenario_N/tabela_comparativa_cenario_N.png`) e os gráficos de Gantt da Busca Tabu e do AG foram gerados no formato original do projeto.
 
 ---
 
@@ -232,6 +271,8 @@ As tabelas comparativas (`resultados/cenario_N/tabela_comparativa_cenario_N.png`
 | SA (RCL) | 0,00% · 100% · 0,032 | 1,00% · 47% · 0,046 | 1,48% · 27% · 0,052 | 9,62% · 3% · 0,077 | 5,15% · 20% · 0,062 |
 | **Busca Tabu (EDD)** | 0,00% · 100% · 0,019 | 0,00% · 100% · 0,139 | 0,00% · 100% · 0,308 | 0,00% · 100% · 1,028 | 0,00% · 100% · 0,876 |
 | **Busca Tabu (RCL)** | 0,00% · 100% · 0,020 | 0,00% · 100% · 0,127 | 0,00% · 100% · 0,288 | 0,00% · 100% · 1,133 | 0,00% · 100% · 0,826 |
+| Alg. Genético (EDD) | 0,00% · 100% · 0,256 | 0,07% · 97% · 0,613 | 0,85% · 43% · 1,015 | 0,86% · 80% · 2,589 | 1,03% · 77% · 1,732 |
+| Alg. Genético (RCL) | 0,00% · 100% · 0,259 | 0,00% · 100% · 0,535 | 0,82% · 43% · 0,981 | 1,45% · 73% · 2,750 | 1,35% · 60% · 1,418 |
 
 **No conjunto dos cinco cenários (150 execuções por método):**
 
@@ -243,12 +284,14 @@ As tabelas comparativas (`resultados/cenario_N/tabela_comparativa_cenario_N.png`
 | SA (RCL) | 59 |
 | Busca Tabu (EDD) | 150 |
 | Busca Tabu (RCL) | 150 |
+| Alg. Genético (EDD) | 119 |
+| Alg. Genético (RCL) | 113 |
 
-Nenhuma das 900 execuções ficou abaixo do ótimo do B&B, o que é coerente com a certificação.
+Nenhuma das 1.200 execuções ficou abaixo do ótimo do B&B, o que é coerente com a certificação.
 
-![RPD por cenário](resultados_estatisticos/figuras/boxplot_rpd_por_cenario.png)
+![RPD por cenário](resultados_estatisticos/com_ag/figuras/boxplot_rpd_por_cenario.png)
 
-![Taxa de acerto do ótimo](resultados_estatisticos/figuras/taxa_otimo.png)
+![Taxa de acerto do ótimo](resultados_estatisticos/com_ag/figuras/taxa_otimo.png)
 
 ### 5.2 Escolha dos testes
 
@@ -258,33 +301,46 @@ Nenhuma das 900 execuções ficou abaixo do ótimo do B&B, o que é coerente com
 
 ### 5.3 Qualidade das soluções
 
-| Cenário | Kruskal-Wallis H (gl = 5) | p | ε² |
+Os testes abaixo usam a família dos **8 métodos** (Holm sobre os 28 pares de cada cenário).
+
+| Cenário | Kruskal-Wallis H (gl = 7) | p | ε² |
 | :---: | :---: | :---: | :---: |
 | 1 | — (todas as execuções no ótimo) | — | — |
-| 2 | 67,80 | 2,9 × 10⁻¹³ | 0,379 |
-| 3 | 96,01 | 3,7 × 10⁻¹⁹ | 0,536 |
-| 4 | 147,87 | 3,8 × 10⁻³⁰ | 0,826 |
-| 5 | 123,01 | 7,2 × 10⁻²⁵ | 0,687 |
+| 2 | 92,20 | 4,4 × 10⁻¹⁷ | 0,386 |
+| 3 | 101,60 | 5,0 × 10⁻¹⁹ | 0,425 |
+| 4 | 171,29 | 1,3 × 10⁻³³ | 0,717 |
+| 5 | 128,71 | 1,2 × 10⁻²⁴ | 0,539 |
 
-**Pós-teste de Dunn com Holm.** Nos cenários 2 a 5, os mesmos 8 pares são significativos: **cada GRASP e cada Busca Tabu é melhor que cada SA**.
+**Pós-teste de Dunn com Holm.** Nos cenários 2 a 5, **cada GRASP e cada Busca Tabu é melhor que cada SA**. Essas decisões são as mesmas da análise com 6 métodos.
 - Os tamanhos de efeito vão de A12 = 0,70 a 0,98 (médios a grandes).
 - Os pares BT × GRASP, GRASP α = 0,3 × α = 0,7, BT (EDD) × BT (RCL) e SA (EDD) × SA (RCL) não diferem (p de Holm = 1,00).
 - No caso BT × GRASP, a igualdade foi observada diretamente: todas essas células têm 100% de acerto, exceto o GRASP α = 0,3 no C3 (90%).
+- **AG:**
+  - melhor que as duas variantes do SA nos cenários 2, 4 e 5 (A12 de 0,68 a 0,96);
+  - pior que GRASP e BT no cenário 3 (A12 de 0,76 a 0,78);
+  - no cenário 5, a variante RCL é pior que GRASP e BT (A12 = 0,70);
+  - não difere de GRASP e BT nos cenários 2 e 4.
 
-**Taxa de acerto do ótimo.** O teste exato de Fisher com Holm confirma os mesmos 8 pares. A diferença entre o GRASP α = 0,3 (27 de 30) e a BT (30 de 30) no cenário 3 não é significativa (p = 0,24).
+**Taxa de acerto do ótimo.** O teste exato de Fisher com Holm confirma o mesmo padrão. A diferença entre o GRASP α = 0,3 (27 de 30) e a BT (30 de 30) no cenário 3 não é significativa (p = 0,24).
 
-**Teste pareado.** O SA (RCL) e a BT (RCL) partem da mesma solução em cada semente. A partir do mesmo ponto, a BT terminou melhor em 16, 22, 29 e 24 das 30 execuções (C2 a C5) e **nunca** terminou pior (Wilcoxon exato com p ≤ 3,1 × 10⁻⁵).
+**Testes pareados.** SA (RCL), BT (RCL) e AG (RCL) partem da mesma solução em cada semente.
+- A partir do mesmo ponto, a BT terminou melhor que o SA em 16, 22, 29 e 24 das 30 execuções (C2 a C5) e **nunca** terminou pior (Wilcoxon exato com p ≤ 3,1 × 10⁻⁵).
+- Contra o AG, a BT terminou melhor em 17, 8 e 12 execuções (C3 a C5) e nunca terminou pior (p exato < 0,0001, 0,0078 e 0,0005).
 
-**Teste global.** O Friedman com os 5 cenários como blocos dá χ²(5) = 19,15 (p = 0,0018); com a correção de Iman-Davenport, F(5,20) = 13,10 (p < 0,0001). Os postos médios são:
+**Teste global.** O Friedman com os 5 cenários como blocos dá χ²(7) = 26,08 (p = 0,0005); com a correção de Iman-Davenport, F(7,28) = 11,70 (p < 0,0001). Os postos médios são:
 
 | Método | Posto médio (1 = melhor) |
 | :--- | :---: |
-| BT (EDD), BT (RCL) e GRASP α = 0,7 | 2,60 |
-| GRASP α = 0,3 | 3,00 |
-| SA (EDD) | 4,70 |
-| SA (RCL) | 5,50 |
+| BT (EDD), BT (RCL) e GRASP α = 0,7 | 2,90 |
+| GRASP α = 0,3 | 3,30 |
+| AG (RCL) | 4,90 |
+| AG (EDD) | 5,30 |
+| SA (EDD) | 6,50 |
+| SA (RCL) | 7,30 |
 
-Com só 5 blocos, nenhum par supera a diferença crítica de Nemenyi (CD = 3,37). A evidência principal é a dos testes por cenário.
+Com só 5 blocos, nenhum par supera a diferença crítica de Nemenyi (CD = 4,70). A evidência principal é a dos testes por cenário.
+
+![Diagrama de diferença crítica](resultados_estatisticos/com_ag/figuras/diferenca_critica_nemenyi.png)
 
 ### 5.4 Tempo de execução
 
@@ -298,7 +354,9 @@ O Kruskal-Wallis rejeita a igualdade de tempos em todos os cenários (ε² de 0,
 
 Valores em tempo mediano. Nos cenários 2 a 5, o SA é o mais rápido (0,04 s a 0,08 s), mas tem a pior qualidade.
 
-![Qualidade x esforço](resultados_estatisticos/figuras/eficiencia_tempo_x_rpd.png)
+O AG leva de 0,26 s a 2,75 s (mediana). Isso é significativamente mais que a BT em 18 dos 20 pares BT × AG, e menos que o GRASP α = 0,7 nos cenários 2 a 5.
+
+![Qualidade x esforço](resultados_estatisticos/com_ag/figuras/eficiencia_tempo_x_rpd.png)
 
 ### 5.5 Comparação com o mesmo tempo
 
@@ -311,8 +369,15 @@ O GRASP faz de 4,5 a 579 vezes mais avaliações que o SA. Para uma comparação
 | SA (EDD) | 73% | 60% | 80% |
 | SA (RCL) | 77% | 53% | 77% |
 | **Busca Tabu (EDD e RCL)** | **100%** | **100%** | **100%** |
+| Alg. Genético (EDD) | 20% | 43% | 37% |
+| Alg. Genético (RCL) | 17% | 30% | 40% |
 
-- Com o mesmo tempo, a vantagem do GRASP sobre o SA **desaparece** (C4 e C5) ou **se inverte** (C3, onde o SA supera o GRASP α = 0,3).
+O AG recebeu um limite real de tempo igual a T, contando a construtiva.
+
+- **O AG é o pior método com tempo igual:** 30/90 (EDD) e 26/90 (RCL). A BT é significativamente melhor que ele nos três cenários (Dunn e Fisher com Holm; teste pareado exato com p < 0,0001).
+- **Efeito da família de comparações.** Com 8 métodos, 10 decisões que eram significativas com 6 métodos deixam de ser no Dunn/Fisher. A causa principal é que o Dunn calcula os postos com todos os grupos juntos, e o efeito secundário é o Holm sobre 28 pares. No teste de robustez **Mann-Whitney par a par com Holm**, cujos postos não dependem dos outros métodos, **todas as decisões anteriores se mantêm**. A lista completa está na §6.3 de `relatorio_algoritmo_genetico_estatistica.md`.
+
+- Com o mesmo tempo, a vantagem do GRASP sobre o SA **desaparece** (C4 e C5) ou **se inverte** no C3 (73–77% contra 30% de acerto). A inversão é significativa no Mann-Whitney-Holm (p = 0,004 e 0,008) e na família de 6 métodos, e fica no limite do Dunn com 8 (p = 0,056).
 - **BT com tempo limitado.** Com **metade** do tempo dado aos outros, a BT ainda os supera nos cenários 3 e 4, com 29 ou 30 acertos em 30. No cenário 5 a diferença deixa de ser significativa (25 a 27 de 30, contra 20 a 24). Com um quarto do tempo, a vantagem fica restrita a alguns pares.
 - **Robustez ao ponto de partida.** A partir de **30 permutações aleatórias por cenário**, a BT chegou ao ótimo em **150 de 150** execuções, partindo de custos de 2 a 7 vezes o ótimo.
 
@@ -347,7 +412,9 @@ O B&B é mais rápido que o GRASP nos cenários pequenos (C1 e C2: 0,013 s e 0,9
 
 4. **Por que o SA é instável na configuração atual.** O SA tem orçamento fixo de 6.750 avaliações, insuficiente para instâncias de 20–25 OPs, e é sensível ao ponto de partida. Com o tempo da BT, ele sobe para 53–80% de acerto e chega a superar o GRASP α = 0,3 no cenário 3. O problema está no **orçamento**, não no método. Um número de patamares ou um L proporcional a $n$ seria a melhoria natural.
 
-5. **Sobre a variabilidade.** Com a partida EDD, que é determinística, a BT só tem aleatoriedade na duração tabu e nos desempates. Por isso, nos cenários 1 e 4, as 30 sementes produziram a mesma trajetória. A robustez da BT se apoia, portanto, nas partidas RCL (30 trajetórias distintas nos cenários 2 a 5) e aleatórias (150 de 150), e não apenas no "30 de 30" da partida EDD.
+5. **Algoritmo Genético: diversidade sem refinamento.** O AG mantém 100 soluções e as recombina pelo PMX. Isso o torna robusto o suficiente para superar o SA quando tem tempo (119 e 113 de 150), mas, sem busca local, ele refina lentamente: a melhor solução aparece, em mediana, na geração 296 (C3) a 706 (C4). Com o tempo da BT, cai para 17–43% de acerto. Uma versão híbrida, com busca local nos filhos, é a melhoria indicada pela literatura (Ruiz et al., 2006).
+
+6. **Sobre a variabilidade.** Com a partida EDD, que é determinística, a BT só tem aleatoriedade na duração tabu e nos desempates. Por isso, nos cenários 1 e 4, as 30 sementes produziram a mesma trajetória. A robustez da BT se apoia, portanto, nas partidas RCL (30 trajetórias distintas nos cenários 2 a 5) e aleatórias (150 de 150), e não apenas no "30 de 30" da partida EDD.
 
 ---
 
@@ -360,10 +427,11 @@ O B&B é mais rápido que o GRASP nos cenários pequenos (C1 e C2: 0,013 s e 0,9
    - Foi a mais robusta ao ponto de partida e à limitação de tempo.
    - A partida EDD é determinística, o que torna a programação reproduzível, e é recomendada para reprogramações rápidas (quebra de máquina, pedido urgente).
 3. **Alternativa: GRASP com α = 0,7** (150 de 150 no ótimo), quando o tempo de processamento não for restrição.
-4. **Simulated Annealing:** não recomendado na calibração atual. Se for mantido, o orçamento deve crescer com o tamanho da instância.
-5. **Auditoria e benchmarking:** manter o **B&B** como referência para validar novos cenários e auditar periodicamente os planos.
-6. **Ressalvas:**
-   - **Ajuste de parâmetros:** a duração tabu foi escolhida num piloto nas mesmas instâncias (com sementes diferentes), enquanto GRASP e SA mantiveram os parâmetros originais.
+4. **Algoritmo Genético:** não recomendado na forma pura. Teve qualidade intermediária na configuração própria (79% e 75% de acerto) e foi o pior com tempo igual. Para uso futuro, sugere-se a versão híbrida com busca local.
+5. **Simulated Annealing:** não recomendado na calibração atual. Se for mantido, o orçamento deve crescer com o tamanho da instância.
+6. **Auditoria e benchmarking:** manter o **B&B** como referência para validar novos cenários e auditar periodicamente os planos.
+7. **Ressalvas:**
+   - **Ajuste de parâmetros:** a duração tabu e os parâmetros do AG foram escolhidos em pilotos nas mesmas instâncias (com sementes diferentes), enquanto GRASP e SA mantiveram os parâmetros originais.
    - **Instâncias:** há só 5.
    - **Hipótese do modelo:** o ótimo é semiativo (§2.3). Se a empresa puder segurar OPs de propósito para evitar antecipação, vale estudar um modelo com ociosidade inserida.
 
@@ -387,13 +455,19 @@ python experimento_estatistico.py 30 2
 python experimento_orcamento_igual.py 30 1
 python experimento_bt_robustez.py
 python analise_estatistica.py
+python verifica_algoritmo_genetico.py
+python executa_algoritmo_genetico.py
+python experimento_estatistico_ag.py principal 2
+python experimento_estatistico_ag.py orcamento 1
+python analise_estatistica_com_ag.py principal
+python analise_estatistica_com_ag.py orcamento
 ```
 
 O passo a passo completo está em `REGISTRO_DE_PASSOS.md`.
 
 **Arquivos e garantias:**
-- **Código:** o código original não foi alterado (hashes MD5 conferidos); a Busca Tabu e os experimentos estão em arquivos novos.
-- **Revisão independente:** está em `revisao/RELATORIO_REVISAO.md` e `revisao/verificacao_final/VERIFICACAO_FINAL.md`. Ela recalculou os 25 custos dos logs, validou o B&B, reproduziu as execuções e recalculou todos os testes estatísticos, sem divergências.
+- **Código:** o código original e o da etapa da Busca Tabu não foram alterados (hashes MD5 conferidos); a Busca Tabu, o AG e os experimentos estão em arquivos novos.
+- **Revisão independente:** está em `revisao/RELATORIO_REVISAO.md`, `revisao/verificacao_final/VERIFICACAO_FINAL.md` e `revisao/revisao_ag/REVISAO_AG.md`. Ela recalculou os 25 custos dos logs, validou o B&B, reproduziu as execuções e recalculou todos os testes estatísticos, sem divergências.
 - **Resultados:** todos os dados brutos e os resultados dos testes estão em `resultados_estatisticos/`.
 
 ---
@@ -404,11 +478,17 @@ O passo a passo completo está em `REGISTRO_DE_PASSOS.md`.
 - DEMŠAR, J. Statistical comparisons of classifiers over multiple data sets. *Journal of Machine Learning Research*, v. 7, p. 1–30, 2006.
 - DERRAC, J.; GARCÍA, S.; MOLINA, D.; HERRERA, F. A practical tutorial on the use of nonparametric statistical tests as a methodology for comparing evolutionary and swarm intelligence algorithms. *Swarm and Evolutionary Computation*, v. 1, n. 1, p. 3–18, 2011.
 - DUNN, O. J. Multiple comparisons using rank sums. *Technometrics*, v. 6, n. 3, p. 241–252, 1964.
+- EIBEN, A. E.; SMITH, J. E. *Introduction to Evolutionary Computing*. 2. ed. Berlin: Springer, 2015.
+- GOLDBERG, D. E. *Genetic Algorithms in Search, Optimization and Machine Learning*. Reading: Addison-Wesley, 1989.
+- GOLDBERG, D. E.; LINGLE, R. Alleles, loci, and the traveling salesman problem. In: *Proceedings of the 1st International Conference on Genetic Algorithms*, p. 154–159, 1985.
 - GLOVER, F. Tabu Search — Part I. *ORSA Journal on Computing*, v. 1, n. 3, p. 190–206, 1989.
 - GLOVER, F. Tabu Search — Part II. *ORSA Journal on Computing*, v. 2, n. 1, p. 4–32, 1990.
+- HOLLAND, J. H. *Adaptation in Natural and Artificial Systems*. Ann Arbor: University of Michigan Press, 1975.
 - HOLM, S. A simple sequentially rejective multiple test procedure. *Scandinavian Journal of Statistics*, v. 6, n. 2, p. 65–70, 1979.
 - IMAN, R. L.; DAVENPORT, J. M. Approximations of the critical region of the Friedman statistic. *Communications in Statistics — Theory and Methods*, v. 9, n. 6, p. 571–595, 1980.
 - KRUSKAL, W. H.; WALLIS, W. A. Use of ranks in one-criterion variance analysis. *Journal of the American Statistical Association*, v. 47, n. 260, p. 583–621, 1952.
+- REEVES, C. R. A genetic algorithm for flowshop sequencing. *Computers & Operations Research*, v. 22, n. 1, p. 5–13, 1995.
+- RUIZ, R.; MAROTO, C.; ALCARAZ, J. Two new robust genetic algorithms for the flowshop scheduling problem. *Omega*, v. 34, n. 5, p. 461–476, 2006.
 - TAILLARD, É. Some efficient heuristic methods for the flow shop sequencing problem. *European Journal of Operational Research*, v. 47, n. 1, p. 65–74, 1990.
 - TAILLARD, É. Robust taboo search for the quadratic assignment problem. *Parallel Computing*, v. 17, n. 4–5, p. 443–455, 1991.
 - VARGHA, A.; DELANEY, H. D. A critique and improvement of the CL common language effect size statistics of McGraw and Wong. *Journal of Educational and Behavioral Statistics*, v. 25, n. 2, p. 101–132, 2000.

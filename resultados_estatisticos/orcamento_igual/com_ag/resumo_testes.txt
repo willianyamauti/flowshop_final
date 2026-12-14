@@ -1,0 +1,239 @@
+==============================================================================
+1. CONFERÊNCIAS DOS DADOS
+==============================================================================
+Replicações por célula:
+metodo   GRASP_a0.3  GRASP_a0.7  SA_EDD  SA_RCL  BT_EDD  BT_RCL  AG_EDD  AG_RCL
+cenario                                                                        
+3                30          30      30      30      30      30      30      30
+4                30          30      30      30      30      30      30      30
+5                30          30      30      30      30      30      30      30
+Linhas duplicadas (cenário, método, semente): 0
+Execuções com custo ABAIXO do ótimo do B&B: 0 (o ótimo certificado não foi contradito)
+Mesma solução inicial RCL (α=0,3) em SA_RCL, BT_RCL e GRASP_a0.3 por semente: 100.0% dos pares
+
+Conferência adicional (AG):
+  AG_RCL parte da mesma solução RCL de SA_RCL/BT_RCL/GRASP_a0.3: 100.0% dos pares
+  Critério de parada do AG: {'tempo_limite': 180}
+
+==============================================================================
+2. ESTATÍSTICA DESCRITIVA (RPD % em relação ao ótimo do B&B)
+==============================================================================
+
+Cenário 3 (n = 15 OPs, ótimo = R$ 42,570.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.888   0.591      [0.68; 1.10]    1.27     30.0     0.310
+  GRASP α=0,7           0.507   0.632      [0.30; 0.72]    1.27     60.0     0.310
+  SA (EDD)              0.282   0.513      [0.11; 0.47]    1.27     73.3     0.312
+  SA (RCL)              0.303   0.560      [0.13; 0.51]    1.48     76.7     0.299
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.315
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.297
+  Alg. Genético (EDD)    1.294   0.786      [1.01; 1.56]    2.75     20.0     0.316
+  Alg. Genético (RCL)    1.534   1.003      [1.20; 1.90]    4.86     16.7     0.316
+
+Cenário 4 (n = 25 OPs, ótimo = R$ 41,040.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           2.137   2.790      [1.21; 3.17]    7.89     56.7     0.939
+  GRASP α=0,7           3.979   3.484      [2.75; 5.19]    9.87     33.3     1.225
+  SA (EDD)              1.774   2.655      [0.89; 2.75]    8.63     60.0     0.995
+  SA (RCL)              1.859   2.744      [0.93; 2.90]    8.63     53.3     0.966
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     1.015
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     1.204
+  Alg. Genético (EDD)    2.717   3.365      [1.58; 3.93]   11.04     43.3     1.038
+  Alg. Genético (RCL)    3.945   3.470      [2.76; 5.18]   10.75     30.0     1.038
+
+Cenário 5 (n = 20 OPs, ótimo = R$ 44,460.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.758   1.852      [0.21; 1.50]    8.30     80.0     0.856
+  GRASP α=0,7           1.224   2.073      [0.56; 2.00]    7.42     66.7     0.841
+  SA (EDD)              0.670   1.508      [0.19; 1.25]    5.26     80.0     0.913
+  SA (RCL)              0.940   2.041      [0.28; 1.71]    8.30     76.7     0.935
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.934
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.874
+  Alg. Genético (EDD)    2.681   3.174      [1.64; 3.89]   12.89     36.7     0.883
+  Alg. Genético (RCL)    1.932   1.811      [1.30; 2.58]    6.01     40.0     0.883
+
+Global (90 execuções por método):
+  GRASP α=0,3        RPD médio  1.261% | ótimo em  55.6% | t médio    0.702s
+  GRASP α=0,7        RPD médio  1.903% | ótimo em  53.3% | t médio    0.792s
+  SA (EDD)           RPD médio  0.909% | ótimo em  71.1% | t médio    0.740s
+  SA (RCL)           RPD médio  1.034% | ótimo em  68.9% | t médio    0.733s
+  Busca Tabu (EDD)   RPD médio  0.000% | ótimo em 100.0% | t médio    0.754s
+  Busca Tabu (RCL)   RPD médio  0.000% | ótimo em 100.0% | t médio    0.791s
+  Alg. Genético (EDD) RPD médio  2.231% | ótimo em  33.3% | t médio    0.745s
+  Alg. Genético (RCL) RPD médio  2.470% | ótimo em  28.9% | t médio    0.745s
+
+==============================================================================
+3. PRESSUPOSTOS DA ANOVA PARAMÉTRICA
+==============================================================================
+Shapiro-Wilk: 18 de 18 células testáveis rejeitam a normalidade; 6 células são constantes (variância zero, normalidade impossível).
+  Cenário 3: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+  Cenário 4: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+  Cenário 5: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+Conclusão: pressupostos da ANOVA violados -> testes não paramétricos (Kruskal-Wallis, Dunn, Friedman).
+
+==============================================================================
+4. KRUSKAL-WALLIS + DUNN-HOLM POR CENÁRIO — resposta: RPD
+==============================================================================
+Cenário 3: H(7) = 118.71; p = < 0,0001; ε² = 0.497 -> rejeita H0
+   Dunn-Holm: 13 de 28 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   4.47  p_Holm =    0,0002  A12 = 0.15 (grande) -> Busca Tabu (EDD) melhor
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   4.47  p_Holm =    0,0002  A12 = 0.15 (grande) -> Busca Tabu (RCL) melhor
+     GRASP α=0,3       x Alg. Genético (RCL) z =  -3.00  p_Holm =    0,0430  A12 = 0.81 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,7       x Alg. Genético (EDD) z =  -4.32  p_Holm =    0,0003  A12 = 0.82 (grande) -> GRASP α=0,7 melhor
+     GRASP α=0,7       x Alg. Genético (RCL) z =  -4.92  p_Holm =  < 0,0001  A12 = 0.86 (grande) -> GRASP α=0,7 melhor
+     SA (EDD)          x Alg. Genético (EDD) z =  -5.29  p_Holm =  < 0,0001  A12 = 0.85 (grande) -> SA (EDD) melhor
+     SA (EDD)          x Alg. Genético (RCL) z =  -5.88  p_Holm =  < 0,0001  A12 = 0.88 (grande) -> SA (EDD) melhor
+     SA (RCL)          x Alg. Genético (EDD) z =  -5.31  p_Holm =  < 0,0001  A12 = 0.85 (grande) -> SA (RCL) melhor
+     SA (RCL)          x Alg. Genético (RCL) z =  -5.90  p_Holm =  < 0,0001  A12 = 0.88 (grande) -> SA (RCL) melhor
+     Busca Tabu (EDD)  x Alg. Genético (EDD) z =  -6.87  p_Holm =  < 0,0001  A12 = 0.90 (grande) -> Busca Tabu (EDD) melhor
+     Busca Tabu (EDD)  x Alg. Genético (RCL) z =  -7.47  p_Holm =  < 0,0001  A12 = 0.92 (grande) -> Busca Tabu (EDD) melhor
+     Busca Tabu (RCL)  x Alg. Genético (EDD) z =  -6.87  p_Holm =  < 0,0001  A12 = 0.90 (grande) -> Busca Tabu (RCL) melhor
+     Busca Tabu (RCL)  x Alg. Genético (RCL) z =  -7.47  p_Holm =  < 0,0001  A12 = 0.92 (grande) -> Busca Tabu (RCL) melhor
+Cenário 4: H(7) = 63.69; p = < 0,0001; ε² = 0.266 -> rejeita H0
+   Dunn-Holm: 10 de 28 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   3.22  p_Holm =    0,0279  A12 = 0.28 (grande) -> Busca Tabu (EDD) melhor
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   3.22  p_Holm =    0,0279  A12 = 0.28 (grande) -> Busca Tabu (RCL) melhor
+     GRASP α=0,7       x Busca Tabu (EDD)  z =   5.40  p_Holm =  < 0,0001  A12 = 0.17 (grande) -> Busca Tabu (EDD) melhor
+     GRASP α=0,7       x Busca Tabu (RCL)  z =   5.40  p_Holm =  < 0,0001  A12 = 0.17 (grande) -> Busca Tabu (RCL) melhor
+     SA (RCL)          x Busca Tabu (EDD)  z =   3.14  p_Holm =    0,0336  A12 = 0.27 (grande) -> Busca Tabu (EDD) melhor
+     SA (RCL)          x Busca Tabu (RCL)  z =   3.14  p_Holm =    0,0336  A12 = 0.27 (grande) -> Busca Tabu (RCL) melhor
+     Busca Tabu (EDD)  x Alg. Genético (EDD) z =  -4.20  p_Holm =    0,0006  A12 = 0.78 (grande) -> Busca Tabu (EDD) melhor
+     Busca Tabu (EDD)  x Alg. Genético (RCL) z =  -5.57  p_Holm =  < 0,0001  A12 = 0.85 (grande) -> Busca Tabu (EDD) melhor
+     Busca Tabu (RCL)  x Alg. Genético (EDD) z =  -4.20  p_Holm =    0,0006  A12 = 0.78 (grande) -> Busca Tabu (RCL) melhor
+     Busca Tabu (RCL)  x Alg. Genético (RCL) z =  -5.57  p_Holm =  < 0,0001  A12 = 0.85 (grande) -> Busca Tabu (RCL) melhor
+Cenário 5: H(7) = 57.12; p = < 0,0001; ε² = 0.239 -> rejeita H0
+   Dunn-Holm: 9 de 28 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x Alg. Genético (EDD) z =  -3.66  p_Holm =    0,0058  A12 = 0.71 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,3       x Alg. Genético (RCL) z =  -3.29  p_Holm =    0,0200  A12 = 0.69 (médio) -> GRASP α=0,3 melhor
+     SA (EDD)          x Alg. Genético (EDD) z =  -3.69  p_Holm =    0,0054  A12 = 0.72 (grande) -> SA (EDD) melhor
+     SA (EDD)          x Alg. Genético (RCL) z =  -3.32  p_Holm =    0,0189  A12 = 0.69 (médio) -> SA (EDD) melhor
+     SA (RCL)          x Alg. Genético (EDD) z =  -3.35  p_Holm =    0,0176  A12 = 0.69 (médio) -> SA (RCL) melhor
+     Busca Tabu (EDD)  x Alg. Genético (EDD) z =  -5.39  p_Holm =  < 0,0001  A12 = 0.82 (grande) -> Busca Tabu (EDD) melhor
+     Busca Tabu (EDD)  x Alg. Genético (RCL) z =  -5.02  p_Holm =  < 0,0001  A12 = 0.80 (grande) -> Busca Tabu (EDD) melhor
+     Busca Tabu (RCL)  x Alg. Genético (EDD) z =  -5.39  p_Holm =  < 0,0001  A12 = 0.82 (grande) -> Busca Tabu (RCL) melhor
+     Busca Tabu (RCL)  x Alg. Genético (RCL) z =  -5.02  p_Holm =  < 0,0001  A12 = 0.80 (grande) -> Busca Tabu (RCL) melhor
+
+==============================================================================
+4b. ROBUSTEZ: MANN-WHITNEY PAR A PAR + HOLM (28 pares por cenário) — RPD
+==============================================================================
+Cenário 3: 22 de 28 pares significativos
+Cenário 4: 12 de 28 pares significativos
+Cenário 5: 8 de 28 pares significativos
+
+==============================================================================
+5. TAXA DE ACERTO DO ÓTIMO (permutação global + Fisher exato par a par, Holm)
+==============================================================================
+Cenário 3: acertos/30 = GRASP α=0,3 9, GRASP α=0,7 18, SA (EDD) 22, SA (RCL) 23, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30, Alg. Genético (EDD) 6, Alg. Genético (RCL) 5 | χ² = 100.06, p (permutação) = < 0,0001
+     GRASP α=0,3       (9/30) x SA (EDD)          (22/30): p_Holm = 0,0237
+     GRASP α=0,3       (9/30) x SA (RCL)          (23/30): p_Holm = 0,0102
+     GRASP α=0,3       (9/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     GRASP α=0,3       (9/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+     GRASP α=0,7       (18/30) x Busca Tabu (EDD)  (30/30): p_Holm = 0,0022
+     GRASP α=0,7       (18/30) x Busca Tabu (RCL)  (30/30): p_Holm = 0,0022
+     GRASP α=0,7       (18/30) x Alg. Genético (EDD) (6/30): p_Holm = 0,0433
+     GRASP α=0,7       (18/30) x Alg. Genético (RCL) (5/30): p_Holm = 0,0179
+     SA (EDD)          (22/30) x Alg. Genético (EDD) (6/30): p_Holm = 0,0014
+     SA (EDD)          (22/30) x Alg. Genético (RCL) (5/30): p_Holm = 0,0004
+     SA (RCL)          (23/30) x Alg. Genético (EDD) (6/30): p_Holm = 0,0005
+     SA (RCL)          (23/30) x Alg. Genético (RCL) (5/30): p_Holm = 0,0001
+     Busca Tabu (EDD)  (30/30) x Alg. Genético (EDD) (6/30): p_Holm = < 0,0001
+     Busca Tabu (EDD)  (30/30) x Alg. Genético (RCL) (5/30): p_Holm = < 0,0001
+     Busca Tabu (RCL)  (30/30) x Alg. Genético (EDD) (6/30): p_Holm = < 0,0001
+     Busca Tabu (RCL)  (30/30) x Alg. Genético (RCL) (5/30): p_Holm = < 0,0001
+Cenário 4: acertos/30 = GRASP α=0,3 17, GRASP α=0,7 10, SA (EDD) 18, SA (RCL) 16, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30, Alg. Genético (EDD) 13, Alg. Genético (RCL) 9 | χ² = 64.07, p (permutação) = < 0,0001
+     GRASP α=0,3       (17/30) x Busca Tabu (EDD)  (30/30): p_Holm = 0,0009
+     GRASP α=0,3       (17/30) x Busca Tabu (RCL)  (30/30): p_Holm = 0,0009
+     GRASP α=0,7       (10/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     GRASP α=0,7       (10/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+     SA (EDD)          (18/30) x Busca Tabu (EDD)  (30/30): p_Holm = 0,0022
+     SA (EDD)          (18/30) x Busca Tabu (RCL)  (30/30): p_Holm = 0,0022
+     SA (RCL)          (16/30) x Busca Tabu (EDD)  (30/30): p_Holm = 0,0004
+     SA (RCL)          (16/30) x Busca Tabu (RCL)  (30/30): p_Holm = 0,0004
+     Busca Tabu (EDD)  (30/30) x Alg. Genético (EDD) (13/30): p_Holm = < 0,0001
+     Busca Tabu (EDD)  (30/30) x Alg. Genético (RCL) (9/30): p_Holm = < 0,0001
+     Busca Tabu (RCL)  (30/30) x Alg. Genético (EDD) (13/30): p_Holm = < 0,0001
+     Busca Tabu (RCL)  (30/30) x Alg. Genético (RCL) (9/30): p_Holm = < 0,0001
+Cenário 5: acertos/30 = GRASP α=0,3 24, GRASP α=0,7 20, SA (EDD) 24, SA (RCL) 23, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30, Alg. Genético (EDD) 11, Alg. Genético (RCL) 12 | χ² = 60.44, p (permutação) = < 0,0001
+     GRASP α=0,3       (24/30) x Alg. Genético (EDD) (11/30): p_Holm = 0,0315
+     GRASP α=0,7       (20/30) x Busca Tabu (EDD)  (30/30): p_Holm = 0,0191
+     GRASP α=0,7       (20/30) x Busca Tabu (RCL)  (30/30): p_Holm = 0,0191
+     SA (EDD)          (24/30) x Alg. Genético (EDD) (11/30): p_Holm = 0,0315
+     Busca Tabu (EDD)  (30/30) x Alg. Genético (EDD) (11/30): p_Holm = < 0,0001
+     Busca Tabu (EDD)  (30/30) x Alg. Genético (RCL) (12/30): p_Holm = < 0,0001
+     Busca Tabu (RCL)  (30/30) x Alg. Genético (EDD) (11/30): p_Holm = < 0,0001
+     Busca Tabu (RCL)  (30/30) x Alg. Genético (RCL) (12/30): p_Holm = < 0,0001
+
+==============================================================================
+6. KRUSKAL-WALLIS + DUNN-HOLM POR CENÁRIO — resposta: tempo (s)
+==============================================================================
+Cenário 3: H(7) = 17.43; p = 0,0148; ε² = 0.073 -> rejeita H0
+   Dunn-Holm: 0 de 28 pares diferem (p ajustado < 0.05).
+Cenário 4: H(7) = 101.94; p = < 0,0001; ε² = 0.427 -> rejeita H0
+   Dunn-Holm: 14 de 28 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x GRASP α=0,7       z =  -6.24  p_Holm =  < 0,0001  A12 = 0.85 (grande) -> GRASP α=0,3 mais rápido
+     GRASP α=0,3       x Busca Tabu (RCL)  z =  -5.85  p_Holm =  < 0,0001  A12 = 0.81 (grande) -> GRASP α=0,3 mais rápido
+     GRASP α=0,7       x SA (EDD)          z =   5.95  p_Holm =  < 0,0001  A12 = 0.10 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,7       x SA (RCL)          z =   7.48  p_Holm =  < 0,0001  A12 = 0.07 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,7       x Busca Tabu (EDD)  z =   4.85  p_Holm =  < 0,0001  A12 = 0.11 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,7       x Alg. Genético (EDD) z =   3.59  p_Holm =    0,0056  A12 = 0.13 (grande) -> Alg. Genético (EDD) mais rápido
+     GRASP α=0,7       x Alg. Genético (RCL) z =   3.66  p_Holm =    0,0046  A12 = 0.13 (grande) -> Alg. Genético (RCL) mais rápido
+     SA (EDD)          x Busca Tabu (RCL)  z =  -5.56  p_Holm =  < 0,0001  A12 = 0.91 (grande) -> SA (EDD) mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =  -7.09  p_Holm =  < 0,0001  A12 = 0.95 (grande) -> SA (RCL) mais rápido
+     SA (RCL)          x Alg. Genético (EDD) z =  -3.89  p_Holm =    0,0020  A12 = 0.93 (grande) -> SA (RCL) mais rápido
+     SA (RCL)          x Alg. Genético (RCL) z =  -3.82  p_Holm =    0,0025  A12 = 0.94 (grande) -> SA (RCL) mais rápido
+     Busca Tabu (EDD)  x Busca Tabu (RCL)  z =  -4.46  p_Holm =    0,0002  A12 = 0.87 (grande) -> Busca Tabu (EDD) mais rápido
+     Busca Tabu (RCL)  x Alg. Genético (EDD) z =   3.20  p_Holm =    0,0203  A12 = 0.13 (grande) -> Alg. Genético (EDD) mais rápido
+     Busca Tabu (RCL)  x Alg. Genético (RCL) z =   3.27  p_Holm =    0,0173  A12 = 0.14 (grande) -> Alg. Genético (RCL) mais rápido
+Cenário 5: H(7) = 27.97; p = 0,0002; ε² = 0.117 -> rejeita H0
+   Dunn-Holm: 4 de 28 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (RCL)          z =  -3.31  p_Holm =    0,0231  A12 = 0.69 (médio) -> GRASP α=0,3 mais rápido
+     GRASP α=0,7       x SA (EDD)          z =  -3.43  p_Holm =    0,0155  A12 = 0.74 (grande) -> GRASP α=0,7 mais rápido
+     GRASP α=0,7       x SA (RCL)          z =  -4.35  p_Holm =    0,0004  A12 = 0.86 (grande) -> GRASP α=0,7 mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =   3.57  p_Holm =    0,0098  A12 = 0.24 (grande) -> Busca Tabu (RCL) mais rápido
+
+==============================================================================
+7. FRIEDMAN GLOBAL (blocos = 3 cenários; resposta = RPD médio por cenário)
+==============================================================================
+Postos médios (1 = melhor): GRASP α=0,3 5.00, GRASP α=0,7 6.33, SA (EDD) 3.00, SA (RCL) 4.33, Busca Tabu (EDD) 1.50, Busca Tabu (RCL) 1.50, Alg. Genético (EDD) 7.00, Alg. Genético (RCL) 7.33
+Friedman χ²(7) = 19.313; p = 0,0073 | Iman-Davenport F(7,14) = 22.900; p = < 0,0001
+Nemenyi: q(0,05; k=8) = 3.031; diferença crítica CD = 6.062 postos
+Pares com |Δposto| > CD: 0
+Observação: com apenas N = 3 blocos o teste global tem baixo poder; a evidência principal são os testes por cenário (30 replicações por método).
+
+==============================================================================
+7. FRIEDMAN GLOBAL (blocos = 3 cenários; resposta = tempo médio (s) por cenário)
+==============================================================================
+Postos médios (1 = melhor): GRASP α=0,3 2.00, GRASP α=0,7 4.33, SA (EDD) 4.67, SA (RCL) 4.00, Busca Tabu (EDD) 5.67, Busca Tabu (RCL) 3.67, Alg. Genético (EDD) 5.83, Alg. Genético (RCL) 5.83
+Friedman χ²(7) = 6.108; p = 0,5272 | Iman-Davenport F(7,14) = 0.820; p = 0,5864
+Nemenyi: q(0,05; k=8) = 3.031; diferença crítica CD = 6.062 postos
+Pares com |Δposto| > CD: 0
+Observação: com apenas N = 3 blocos o teste global tem baixo poder; a evidência principal são os testes por cenário (30 replicações por método).
+
+==============================================================================
+8. COMPARAÇÃO PAREADA: SA_RCL x BT_RCL (mesma solução inicial por semente)
+==============================================================================
+Cenário 3: BT melhor em 7, SA melhor em 0, empates 23; ΔRPD médio (SA − BT) = 0.303 p.p.; Wilcoxon p exato = 0,0156 (aprox. normal 0,0114)
+Cenário 4: BT melhor em 14, SA melhor em 0, empates 16; ΔRPD médio (SA − BT) = 1.859 p.p.; Wilcoxon p exato = 0,0001 (aprox. normal 0,0008)
+Cenário 5: BT melhor em 7, SA melhor em 0, empates 23; ΔRPD médio (SA − BT) = 0.940 p.p.; Wilcoxon p exato = 0,0156 (aprox. normal 0,0178)
+
+==============================================================================
+8b. COMPARAÇÕES PAREADAS COM O AG (mesma solução inicial RCL por semente; Wilcoxon exato)
+==============================================================================
+AG_RCL x BT_RCL  C3: AG melhor  0 | BT_RCL melhor 25 | empates  5 | ΔRPD médio (AG − BT_RCL) = +1.534 p.p. | p exato = < 0,0001
+AG_RCL x BT_RCL  C4: AG melhor  0 | BT_RCL melhor 21 | empates  9 | ΔRPD médio (AG − BT_RCL) = +3.945 p.p. | p exato = < 0,0001
+AG_RCL x BT_RCL  C5: AG melhor  0 | BT_RCL melhor 18 | empates 12 | ΔRPD médio (AG − BT_RCL) = +1.932 p.p. | p exato = < 0,0001
+AG_RCL x SA_RCL  C3: AG melhor  2 | SA_RCL melhor 25 | empates  3 | ΔRPD médio (AG − SA_RCL) = +1.231 p.p. | p exato = < 0,0001
+AG_RCL x SA_RCL  C4: AG melhor  5 | SA_RCL melhor 19 | empates  6 | ΔRPD médio (AG − SA_RCL) = +2.086 p.p. | p exato = 0,0089
+AG_RCL x SA_RCL  C5: AG melhor  4 | SA_RCL melhor 15 | empates 11 | ΔRPD médio (AG − SA_RCL) = +0.992 p.p. | p exato = 0,0849
+
+Trajetórias distintas em 30 sementes:
+cenario      3   4   5
+metodo                
+GRASP_a0.3  30  30  30
+GRASP_a0.7  30  30  30
+SA_EDD       4   7   7
+SA_RCL      30  30  30
+BT_EDD      16   1  20
+BT_RCL      30  30  30
+AG_EDD      29  30  29
+AG_RCL      30  30  30
