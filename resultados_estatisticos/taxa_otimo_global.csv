@@ -1,0 +1,6 @@
+cenario,acertos_GRASP_a0.3,acertos_GRASP_a0.7,acertos_SA_EDD,acertos_SA_RCL,acertos_BT_EDD,acertos_BT_RCL,qui2,p_permutacao
+1,30,30,30,30,30,30,,
+2,30,30,18,14,30,30,68.3459,4.99975e-05
+3,27,30,11,8,30,30,95.8957,4.99975e-05
+4,30,30,5,1,30,30,155.556,4.99975e-05
+5,30,30,7,6,30,30,127.304,4.99975e-05

@@ -1,0 +1,61 @@
+cenario,A,B,media_A,media_B,mediana_A,mediana_B,posto_medio_A,posto_medio_B,z,p_bruto,p_holm,A12,magnitude_A12,conclusao
+2,GRASP_a0.3,GRASP_a0.7,0,0,0,0,76.5,76.5,0,1,1,0.5,desprezível,sem diferença significativa
+2,GRASP_a0.3,SA_EDD,0,0.755171,0,0,76.5,112.4,-4.24322,2.20335e-05,0.000242369,0.7,médio,GRASP_a0.3 melhor
+2,GRASP_a0.3,SA_RCL,0,1.00048,0,0.865801,76.5,124.6,-5.68521,1.30655e-08,1.95983e-07,0.766667,grande,GRASP_a0.3 melhor
+2,GRASP_a0.3,BT_EDD,0,0,0,0,76.5,76.5,0,1,1,0.5,desprezível,sem diferença significativa
+2,GRASP_a0.3,BT_RCL,0,0,0,0,76.5,76.5,0,1,1,0.5,desprezível,sem diferença significativa
+2,GRASP_a0.7,SA_EDD,0,0.755171,0,0,76.5,112.4,-4.24322,2.20335e-05,0.000242369,0.7,médio,GRASP_a0.7 melhor
+2,GRASP_a0.7,SA_RCL,0,1.00048,0,0.865801,76.5,124.6,-5.68521,1.30655e-08,1.95983e-07,0.766667,grande,GRASP_a0.7 melhor
+2,GRASP_a0.7,BT_EDD,0,0,0,0,76.5,76.5,0,1,1,0.5,desprezível,sem diferença significativa
+2,GRASP_a0.7,BT_RCL,0,0,0,0,76.5,76.5,0,1,1,0.5,desprezível,sem diferença significativa
+2,SA_EDD,SA_RCL,0.755171,1.00048,0,0.865801,112.4,124.6,-1.44199,0.149306,1,0.57,pequeno,sem diferença significativa
+2,SA_EDD,BT_EDD,0.755171,0,0,0,112.4,76.5,4.24322,2.20335e-05,0.000242369,0.3,médio,BT_EDD melhor
+2,SA_EDD,BT_RCL,0.755171,0,0,0,112.4,76.5,4.24322,2.20335e-05,0.000242369,0.3,médio,BT_RCL melhor
+2,SA_RCL,BT_EDD,1.00048,0,0.865801,0,124.6,76.5,5.68521,1.30655e-08,1.95983e-07,0.233333,grande,BT_EDD melhor
+2,SA_RCL,BT_RCL,1.00048,0,0.865801,0,124.6,76.5,5.68521,1.30655e-08,1.95983e-07,0.233333,grande,BT_RCL melhor
+2,BT_EDD,BT_RCL,0,0,0,0,76.5,76.5,0,1,1,0.5,desprezível,sem diferença significativa
+3,GRASP_a0.3,GRASP_a0.7,0.12685,0,0,0,76.15,68.5,0.754658,0.450454,1,0.45,desprezível,sem diferença significativa
+3,GRASP_a0.3,SA_EDD,0.12685,1.05708,0,1.2685,76.15,125.833,-4.90117,9.52688e-07,7.6215e-06,0.788333,grande,GRASP_a0.3 melhor
+3,GRASP_a0.3,SA_RCL,0.12685,1.47522,0,1.2685,76.15,135.517,-5.85641,4.72979e-09,5.67575e-08,0.84,grande,GRASP_a0.3 melhor
+3,GRASP_a0.3,BT_EDD,0.12685,0,0,0,76.15,68.5,0.754658,0.450454,1,0.45,desprezível,sem diferença significativa
+3,GRASP_a0.3,BT_RCL,0.12685,0,0,0,76.15,68.5,0.754658,0.450454,1,0.45,desprezível,sem diferença significativa
+3,GRASP_a0.7,SA_EDD,0,1.05708,0,1.2685,68.5,125.833,-5.65583,1.55099e-08,1.70609e-07,0.816667,grande,GRASP_a0.7 melhor
+3,GRASP_a0.7,SA_RCL,0,1.47522,0,1.2685,68.5,135.517,-6.61107,3.81557e-11,5.72335e-10,0.866667,grande,GRASP_a0.7 melhor
+3,GRASP_a0.7,BT_EDD,0,0,0,0,68.5,68.5,0,1,1,0.5,desprezível,sem diferença significativa
+3,GRASP_a0.7,BT_RCL,0,0,0,0,68.5,68.5,0,1,1,0.5,desprezível,sem diferença significativa
+3,SA_EDD,SA_RCL,1.05708,1.47522,1.2685,1.2685,125.833,135.517,-0.955243,0.339455,1,0.560556,pequeno,sem diferença significativa
+3,SA_EDD,BT_EDD,1.05708,0,1.2685,0,125.833,68.5,5.65583,1.55099e-08,1.70609e-07,0.183333,grande,BT_EDD melhor
+3,SA_EDD,BT_RCL,1.05708,0,1.2685,0,125.833,68.5,5.65583,1.55099e-08,1.70609e-07,0.183333,grande,BT_RCL melhor
+3,SA_RCL,BT_EDD,1.47522,0,1.2685,0,135.517,68.5,6.61107,3.81557e-11,5.72335e-10,0.133333,grande,BT_EDD melhor
+3,SA_RCL,BT_RCL,1.47522,0,1.2685,0,135.517,68.5,6.61107,3.81557e-11,5.72335e-10,0.133333,grande,BT_RCL melhor
+3,BT_EDD,BT_RCL,0,0,0,0,68.5,68.5,0,1,1,0.5,desprezível,sem diferença significativa
+4,GRASP_a0.3,GRASP_a0.7,0,0,0,0,63.5,63.5,0,1,1,0.5,desprezível,sem diferença significativa
+4,GRASP_a0.3,SA_EDD,0,8.20906,0,9.79532,63.5,139.817,-6.99846,2.58787e-12,2.84666e-11,0.916667,grande,GRASP_a0.3 melhor
+4,GRASP_a0.3,SA_RCL,0,9.61988,0,9.75877,63.5,149.183,-7.85741,3.92148e-15,5.88222e-14,0.983333,grande,GRASP_a0.3 melhor
+4,GRASP_a0.3,BT_EDD,0,0,0,0,63.5,63.5,0,1,1,0.5,desprezível,sem diferença significativa
+4,GRASP_a0.3,BT_RCL,0,0,0,0,63.5,63.5,0,1,1,0.5,desprezível,sem diferença significativa
+4,GRASP_a0.7,SA_EDD,0,8.20906,0,9.79532,63.5,139.817,-6.99846,2.58787e-12,2.84666e-11,0.916667,grande,GRASP_a0.7 melhor
+4,GRASP_a0.7,SA_RCL,0,9.61988,0,9.75877,63.5,149.183,-7.85741,3.92148e-15,5.88222e-14,0.983333,grande,GRASP_a0.7 melhor
+4,GRASP_a0.7,BT_EDD,0,0,0,0,63.5,63.5,0,1,1,0.5,desprezível,sem diferença significativa
+4,GRASP_a0.7,BT_RCL,0,0,0,0,63.5,63.5,0,1,1,0.5,desprezível,sem diferença significativa
+4,SA_EDD,SA_RCL,8.20906,9.61988,9.79532,9.75877,139.817,149.183,-0.858951,0.390368,1,0.522778,desprezível,sem diferença significativa
+4,SA_EDD,BT_EDD,8.20906,0,9.79532,0,139.817,63.5,6.99846,2.58787e-12,2.84666e-11,0.0833333,grande,BT_EDD melhor
+4,SA_EDD,BT_RCL,8.20906,0,9.79532,0,139.817,63.5,6.99846,2.58787e-12,2.84666e-11,0.0833333,grande,BT_RCL melhor
+4,SA_RCL,BT_EDD,9.61988,0,9.75877,0,149.183,63.5,7.85741,3.92148e-15,5.88222e-14,0.0166667,grande,BT_EDD melhor
+4,SA_RCL,BT_RCL,9.61988,0,9.75877,0,149.183,63.5,7.85741,3.92148e-15,5.88222e-14,0.0166667,grande,BT_RCL melhor
+4,BT_EDD,BT_RCL,0,0,0,0,63.5,63.5,0,1,1,0.5,desprezível,sem diferença significativa
+5,GRASP_a0.3,GRASP_a0.7,0,0,0,0,67,67,0,1,1,0.5,desprezível,sem diferença significativa
+5,GRASP_a0.3,SA_EDD,0,4.36797,0,3.4413,67,134.833,-6.52793,6.6685e-11,7.33535e-10,0.883333,grande,GRASP_a0.3 melhor
+5,GRASP_a0.3,SA_RCL,0,5.14845,0,4.65587,67,140.167,-7.04118,1.90616e-12,2.85923e-11,0.9,grande,GRASP_a0.3 melhor
+5,GRASP_a0.3,BT_EDD,0,0,0,0,67,67,0,1,1,0.5,desprezível,sem diferença significativa
+5,GRASP_a0.3,BT_RCL,0,0,0,0,67,67,0,1,1,0.5,desprezível,sem diferença significativa
+5,GRASP_a0.7,SA_EDD,0,4.36797,0,3.4413,67,134.833,-6.52793,6.6685e-11,7.33535e-10,0.883333,grande,GRASP_a0.7 melhor
+5,GRASP_a0.7,SA_RCL,0,5.14845,0,4.65587,67,140.167,-7.04118,1.90616e-12,2.85923e-11,0.9,grande,GRASP_a0.7 melhor
+5,GRASP_a0.7,BT_EDD,0,0,0,0,67,67,0,1,1,0.5,desprezível,sem diferença significativa
+5,GRASP_a0.7,BT_RCL,0,0,0,0,67,67,0,1,1,0.5,desprezível,sem diferença significativa
+5,SA_EDD,SA_RCL,4.36797,5.14845,3.4413,4.65587,134.833,140.167,-0.513252,0.607775,1,0.555556,desprezível,sem diferença significativa
+5,SA_EDD,BT_EDD,4.36797,0,3.4413,0,134.833,67,6.52793,6.6685e-11,7.33535e-10,0.116667,grande,BT_EDD melhor
+5,SA_EDD,BT_RCL,4.36797,0,3.4413,0,134.833,67,6.52793,6.6685e-11,7.33535e-10,0.116667,grande,BT_RCL melhor
+5,SA_RCL,BT_EDD,5.14845,0,4.65587,0,140.167,67,7.04118,1.90616e-12,2.85923e-11,0.1,grande,BT_EDD melhor
+5,SA_RCL,BT_RCL,5.14845,0,4.65587,0,140.167,67,7.04118,1.90616e-12,2.85923e-11,0.1,grande,BT_RCL melhor
+5,BT_EDD,BT_RCL,0,0,0,0,67,67,0,1,1,0.5,desprezível,sem diferença significativa

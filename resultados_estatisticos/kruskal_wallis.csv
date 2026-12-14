@@ -1,0 +1,6 @@
+cenario,H,gl,p,epsilon2,decisao
+1,,5,,,sem variação: todos os métodos idênticos (H0 trivialmente aceita)
+2,67.7951,5,2.9456e-13,0.378743,rejeita H0
+3,96.0079,5,3.66373e-19,0.536357,rejeita H0
+4,147.869,5,3.79349e-30,0.826085,rejeita H0
+5,123.011,5,7.22542e-25,0.68721,rejeita H0

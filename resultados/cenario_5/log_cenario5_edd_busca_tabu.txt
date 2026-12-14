@@ -1,0 +1,65 @@
+=== CONSTRUÇÃO: ESTRATÉGIA A (EDD + SETUP | peso=5.0) ===
+Passo 1: Selecionada 1ª OP pelo menor Due Date: OP07 (Família F1, d_j = 20.0h)
+Passo 2: Adicionada OP OP01 (Família F1, Score = 25.00)
+Passo 3: Adicionada OP OP04 (Família F1, Score = 35.00)
+Passo 4: Adicionada OP OP03 (Família F2, Score = 50.00)
+Passo 5: Adicionada OP OP06 (Família F2, Score = 50.00)
+Passo 6: Adicionada OP OP09 (Família F2, Score = 65.00)
+Passo 7: Adicionada OP OP12 (Família F2, Score = 70.00)
+Passo 8: Adicionada OP OP13 (Família F1, Score = 77.50)
+Passo 9: Adicionada OP OP16 (Família F1, Score = 75.00)
+Passo 10: Adicionada OP OP10 (Família F1, Score = 80.00)
+Passo 11: Adicionada OP OP15 (Família F2, Score = 95.00)
+Passo 12: Adicionada OP OP18 (Família F2, Score = 95.00)
+Passo 13: Adicionada OP OP02 (Família F3, Score = 97.50)
+Passo 14: Adicionada OP OP11 (Família F3, Score = 100.00)
+Passo 15: Adicionada OP OP05 (Família F3, Score = 110.00)
+Passo 16: Adicionada OP OP08 (Família F3, Score = 120.00)
+Passo 17: Adicionada OP OP19 (Família F1, Score = 125.00)
+Passo 18: Adicionada OP OP14 (Família F3, Score = 145.00)
+Passo 19: Adicionada OP OP17 (Família F3, Score = 140.00)
+Passo 20: Adicionada OP OP20 (Família F3, Score = 150.00)
+
+=== META-HEURÍSTICA: BUSCA TABU (max_iter=1000, max_sem_melhora=200, tenure~U[5,10], vizinhanças=insercao+swap+bloco) ===
+Custo Inicial: R$ 111960.00
+
+  [Iteração 0001] NOVO MELHOR (Swap: OP06(pos 4) <-> OP16(pos 8)): R$ 83130.00 (-R$ 28830.00)
+  [Iteração 0002] NOVO MELHOR (Inserção: OP09 pos 5 -> 1): R$ 69330.00 (-R$ 13800.00)
+  [Iteração 0003] NOVO MELHOR (Swap: OP15(pos 10) <-> OP11(pos 13)): R$ 62400.00 (-R$ 6930.00)
+  [Iteração 0004] NOVO MELHOR (Swap: OP18(pos 11) <-> OP15(pos 13)): R$ 58200.00 (-R$ 4200.00)
+  [Iteração 0005] NOVO MELHOR (Bloco(OP13-OP06): pos 7 -> 5): R$ 55530.00 (-R$ 2670.00)
+  [Iteração 0006] NOVO MELHOR (Swap: OP11(pos 10) <-> OP08(pos 15)): R$ 52680.00 (-R$ 2850.00)
+  [Iteração 0007] NOVO MELHOR (Bloco(OP11-OP19): pos 15 -> 14): R$ 51150.00 (-R$ 1530.00)
+  [Iteração 0008] NOVO MELHOR (Swap: OP07(pos 0) <-> OP01(pos 2)): R$ 50190.00 (-R$ 960.00)
+  [Iteração 0015] NOVO MELHOR (Swap: OP02(pos 9) <-> OP08(pos 12) | ASPIRAÇÃO): R$ 49650.00 (-R$ 540.00)
+  [Iteração 0016] NOVO MELHOR (Inserção: OP06 pos 5 -> 6 | ASPIRAÇÃO): R$ 48930.00 (-R$ 720.00)
+  [Iteração 0017] NOVO MELHOR (Inserção: OP07 pos 1 -> 2 | ASPIRAÇÃO): R$ 48240.00 (-R$ 690.00)
+  [Iteração 0018] NOVO MELHOR (Inserção: OP20 pos 18 -> 19): R$ 48150.00 (-R$ 90.00)
+  [Iteração 0024] NOVO MELHOR (Inserção: OP16 pos 5 -> 8 | ASPIRAÇÃO): R$ 47130.00 (-R$ 1020.00)
+  [Iteração 0025] NOVO MELHOR (Swap: OP07(pos 0) <-> OP01(pos 2) | ASPIRAÇÃO): R$ 45990.00 (-R$ 1140.00)
+  [Iteração 0031] NOVO MELHOR (Swap: OP03(pos 1) <-> OP09(pos 3) | ASPIRAÇÃO): R$ 45960.00 (-R$ 30.00)
+  [Iteração 0038] NOVO MELHOR (Bloco(OP08-OP20): pos 17 -> 18 | ASPIRAÇÃO): R$ 45540.00 (-R$ 420.00)
+  [Iteração 0041] NOVO MELHOR (Inserção: OP05 pos 12 -> 15): R$ 45330.00 (-R$ 210.00)
+  [Iteração 0042] NOVO MELHOR (Swap: OP12(pos 5) <-> OP09(pos 7) | ASPIRAÇÃO): R$ 45120.00 (-R$ 210.00)
+  [Iteração 0043] NOVO MELHOR (Swap: OP06(pos 1) <-> OP09(pos 5) | ASPIRAÇÃO): R$ 44460.00 (-R$ 660.00)
+  [Iteração 0050] Atual: R$ 46200.00 (Swap: OP20(pos 16) <-> OP14(pos 18)) | Melhor global: R$ 44460.00 | 7 it. sem melhora
+  [Iteração 0100] Atual: R$ 46500.00 (Inserção: OP17 pos 16 -> 19) | Melhor global: R$ 44460.00 | 57 it. sem melhora
+  [Iteração 0150] Atual: R$ 50070.00 (Swap: OP12(pos 0) <-> OP06(pos 5)) | Melhor global: R$ 44460.00 | 107 it. sem melhora
+  [Iteração 0200] Atual: R$ 46200.00 (Inserção: OP12 pos 0 -> 1) | Melhor global: R$ 44460.00 | 157 it. sem melhora
+
+Fim da Busca Tabu (max_iter_sem_melhora): Melhor custo = R$ 44460.00 | 243 iterações | melhor na iteração 43 | movimentos de piora aceitos: 127 | aspirações: 9 | iterações com todos os vizinhos tabu: 0 | vizinhos avaliados: 212382
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_5.csv
+Construtiva: Estratégia A (EDD + Setup)
+Refinamento: Busca Tabu (Inserção + Swap + Bloco)
+Custo Inicial: R$ 111960.00
+Custo Final: R$ 44460.00
+Redução %: 60.29%
+Tempo Execução: 0.9676 s
+Iterações: 212382
+Sequência: OP01 -> OP09 -> OP07 -> OP03 -> OP04 -> OP06 -> OP16 -> OP12 -> OP13 -> OP15 -> OP10 -> OP02 -> OP18 -> OP11 -> OP19 -> OP05 -> OP08 -> OP14 -> OP17 -> OP20
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_5/gantt_cenario5_edd_busca_tabu.png
+Semente: 1
+=================================================================

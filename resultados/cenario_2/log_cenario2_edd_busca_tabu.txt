@@ -1,0 +1,39 @@
+=== CONSTRUÇÃO: ESTRATÉGIA A (EDD + SETUP | peso=5.0) ===
+Passo 1: Selecionada 1ª OP pelo menor Due Date: OP01 (Família F1, d_j = 15.0h)
+Passo 2: Adicionada OP OP04 (Família F1, Score = 20.00)
+Passo 3: Adicionada OP OP07 (Família F1, Score = 28.00)
+Passo 4: Adicionada OP OP03 (Família F2, Score = 32.00)
+Passo 5: Adicionada OP OP05 (Família F2, Score = 25.00)
+Passo 6: Adicionada OP OP02 (Família F3, Score = 25.50)
+Passo 7: Adicionada OP OP06 (Família F3, Score = 30.00)
+Passo 8: Adicionada OP OP08 (Família F3, Score = 35.00)
+Passo 9: Adicionada OP OP11 (Família F3, Score = 42.00)
+Passo 10: Adicionada OP OP09 (Família F2, Score = 44.50)
+Passo 11: Adicionada OP OP12 (Família F2, Score = 38.00)
+Passo 12: Adicionada OP OP10 (Família F1, Score = 57.50)
+
+=== META-HEURÍSTICA: BUSCA TABU (max_iter=600, max_sem_melhora=120, tenure~U[3,6], vizinhanças=insercao+swap+bloco) ===
+Custo Inicial: R$ 24570.00
+
+  [Iteração 0001] NOVO MELHOR (Inserção: OP11 pos 8 -> 10): R$ 21210.00 (-R$ 3360.00)
+  [Iteração 0011] NOVO MELHOR (Inserção: OP05 pos 4 -> 5 | ASPIRAÇÃO): R$ 21120.00 (-R$ 90.00)
+  [Iteração 0012] NOVO MELHOR (Inserção: OP02 pos 0 -> 3 | ASPIRAÇÃO): R$ 20790.00 (-R$ 330.00)
+  [Iteração 0050] Atual: R$ 25050.00 (Swap: OP07(pos 0) <-> OP04(pos 2)) | Melhor global: R$ 20790.00 | 38 it. sem melhora
+  [Iteração 0100] Atual: R$ 25890.00 (Swap: OP12(pos 4) <-> OP03(pos 7)) | Melhor global: R$ 20790.00 | 88 it. sem melhora
+
+Fim da Busca Tabu (max_iter_sem_melhora): Melhor custo = R$ 20790.00 | 132 iterações | melhor na iteração 12 | movimentos de piora aceitos: 72 | aspirações: 2 | iterações com todos os vizinhos tabu: 0 | vizinhos avaliados: 37752
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_2.csv
+Construtiva: Estratégia A (EDD + Setup)
+Refinamento: Busca Tabu (Inserção + Swap + Bloco)
+Custo Inicial: R$ 24570.00
+Custo Final: R$ 20790.00
+Redução %: 15.38%
+Tempo Execução: 0.1313 s
+Iterações: 37752
+Sequência: OP01 -> OP04 -> OP07 -> OP02 -> OP03 -> OP05 -> OP12 -> OP09 -> OP06 -> OP08 -> OP11 -> OP10
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_2/gantt_cenario2_edd_busca_tabu.png
+Semente: 1
+=================================================================

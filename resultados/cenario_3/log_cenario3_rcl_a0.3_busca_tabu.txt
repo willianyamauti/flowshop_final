@@ -1,0 +1,48 @@
+=== CONSTRUÇÃO: ESTRATÉGIA B (PARCIALMENTE GULOSA - RCL alpha=0.3) ===
+Passo 1: C_min=R$3870.00, C_max=R$13950.00, Limite RCL=R$6894.00 | Tamanho RCL=5 | Escolhida: OP01
+Passo 2: C_min=R$8010.00, C_max=R$18270.00, Limite RCL=R$11088.00 | Tamanho RCL=3 | Escolhida: OP05
+Passo 3: C_min=R$12960.00, C_max=R$23130.00, Limite RCL=R$16011.00 | Tamanho RCL=3 | Escolhida: OP03
+Passo 4: C_min=R$16920.00, C_max=R$25290.00, Limite RCL=R$19431.00 | Tamanho RCL=3 | Escolhida: OP07
+Passo 5: C_min=R$20070.00, C_max=R$29070.00, Limite RCL=R$22770.00 | Tamanho RCL=2 | Escolhida: OP09
+Passo 6: C_min=R$24210.00, C_max=R$30600.00, Limite RCL=R$26127.00 | Tamanho RCL=4 | Escolhida: OP08
+Passo 7: C_min=R$29970.00, C_max=R$36360.00, Limite RCL=R$31887.00 | Tamanho RCL=3 | Escolhida: OP04
+Passo 8: C_min=R$32850.00, C_max=R$39240.00, Limite RCL=R$34767.00 | Tamanho RCL=2 | Escolhida: OP12
+Passo 9: C_min=R$34920.00, C_max=R$41310.00, Limite RCL=R$36837.00 | Tamanho RCL=1 | Escolhida: OP02
+Passo 10: C_min=R$38610.00, C_max=R$42930.00, Limite RCL=R$39906.00 | Tamanho RCL=3 | Escolhida: OP15
+Passo 11: C_min=R$42480.00, C_max=R$45720.00, Limite RCL=R$43452.00 | Tamanho RCL=2 | Escolhida: OP06
+Passo 12: C_min=R$46440.00, C_max=R$49410.00, Limite RCL=R$47331.00 | Tamanho RCL=1 | Escolhida: OP10
+Passo 13: C_min=R$50580.00, C_max=R$52650.00, Limite RCL=R$51201.00 | Tamanho RCL=1 | Escolhida: OP11
+Passo 14: C_min=R$54810.00, C_max=R$56430.00, Limite RCL=R$55296.00 | Tamanho RCL=1 | Escolhida: OP13
+Passo 15: C_min=R$59490.00, C_max=R$59490.00, Limite RCL=R$59490.00 | Tamanho RCL=1 | Escolhida: OP14
+
+=== META-HEURÍSTICA: BUSCA TABU (max_iter=750, max_sem_melhora=150, tenure~U[4,8], vizinhanças=insercao+swap+bloco) ===
+Custo Inicial: R$ 59490.00
+
+  [Iteração 0001] NOVO MELHOR (Bloco(OP06-OP10): pos 10 -> 1): R$ 52200.00 (-R$ 7290.00)
+  [Iteração 0002] NOVO MELHOR (Inserção: OP05 pos 3 -> 0): R$ 48780.00 (-R$ 3420.00)
+  [Iteração 0003] NOVO MELHOR (Swap: OP08(pos 7) <-> OP02(pos 10)): R$ 46260.00 (-R$ 2520.00)
+  [Iteração 0004] NOVO MELHOR (Swap: OP05(pos 0) <-> OP02(pos 7)): R$ 44730.00 (-R$ 1530.00)
+  [Iteração 0005] NOVO MELHOR (Inserção: OP13 pos 13 -> 11): R$ 43740.00 (-R$ 990.00)
+  [Iteração 0006] NOVO MELHOR (Swap: OP06(pos 2) <-> OP15(pos 12)): R$ 43560.00 (-R$ 180.00)
+  [Iteração 0007] NOVO MELHOR (Swap: OP01(pos 1) <-> OP07(pos 5)): R$ 43110.00 (-R$ 450.00)
+  [Iteração 0022] NOVO MELHOR (Swap: OP04(pos 3) <-> OP07(pos 7)): R$ 42570.00 (-R$ 540.00)
+  [Iteração 0050] Atual: R$ 42930.00 (Swap: OP03(pos 2) <-> OP09(pos 4)) | Melhor global: R$ 42570.00 | 28 it. sem melhora
+  [Iteração 0100] Atual: R$ 44640.00 (Swap: OP08(pos 0) <-> OP02(pos 8)) | Melhor global: R$ 42570.00 | 78 it. sem melhora
+  [Iteração 0150] Atual: R$ 45420.00 (Swap: OP13(pos 3) <-> OP10(pos 8)) | Melhor global: R$ 42570.00 | 128 it. sem melhora
+
+Fim da Busca Tabu (max_iter_sem_melhora): Melhor custo = R$ 42570.00 | 172 iterações | melhor na iteração 22 | movimentos de piora aceitos: 74 | aspirações: 0 | iterações com todos os vizinhos tabu: 0 | vizinhos avaliados: 80668
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_3.csv
+Construtiva: Estratégia B (Parcialmente Gulosa RCL alpha=0.3)
+Refinamento: Busca Tabu (Inserção + Swap + Bloco)
+Custo Inicial: R$ 59490.00
+Custo Final: R$ 42570.00
+Redução %: 28.44%
+Tempo Execução: 0.4261 s
+Iterações: 80668
+Sequência: OP08 -> OP13 -> OP03 -> OP07 -> OP09 -> OP01 -> OP05 -> OP04 -> OP12 -> OP02 -> OP10 -> OP15 -> OP11 -> OP06 -> OP14
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_3/gantt_cenario3_rcl_a0.3_busca_tabu.png
+Semente: 1
+=================================================================

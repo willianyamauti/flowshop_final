@@ -1,0 +1,303 @@
+==============================================================================
+1. CONFERÊNCIAS DOS DADOS
+==============================================================================
+Replicações por célula:
+metodo   GRASP_a0.3  GRASP_a0.7  SA_EDD  SA_RCL  BT_EDD  BT_RCL
+cenario                                                        
+1                30          30      30      30      30      30
+2                30          30      30      30      30      30
+3                30          30      30      30      30      30
+4                30          30      30      30      30      30
+5                30          30      30      30      30      30
+Linhas duplicadas (cenário, método, semente): 0
+Execuções com custo ABAIXO do ótimo do B&B: 0 (o ótimo certificado não foi contradito)
+Mesma solução inicial RCL (α=0,3) em SA_RCL, BT_RCL e GRASP_a0.3 por semente: 100.0% dos pares
+
+==============================================================================
+2. ESTATÍSTICA DESCRITIVA (RPD % em relação ao ótimo do B&B)
+==============================================================================
+
+Cenário 1 (n = 8 OPs, ótimo = R$ 7,920.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.000   0.000      [0.00; 0.00]    0.00    100.0     0.125
+  GRASP α=0,7           0.000   0.000      [0.00; 0.00]    0.00    100.0     0.176
+  SA (EDD)              0.000   0.000      [0.00; 0.00]    0.00    100.0     0.032
+  SA (RCL)              0.000   0.000      [0.00; 0.00]    0.00    100.0     0.033
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.020
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.020
+
+Cenário 2 (n = 12 OPs, ótimo = R$ 20,790.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.000   0.000      [0.00; 0.00]    0.00    100.0     0.934
+  GRASP α=0,7           0.000   0.000      [0.00; 0.00]    0.00    100.0     0.973
+  SA (EDD)              0.755   0.964      [0.42; 1.11]    2.02     60.0     0.041
+  SA (RCL)              1.000   0.993      [0.65; 1.35]    2.02     46.7     0.045
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.148
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.134
+
+Cenário 3 (n = 15 OPs, ótimo = R$ 42,570.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.127   0.387      [0.00; 0.30]    1.27     90.0     1.504
+  GRASP α=0,7           0.000   0.000      [0.00; 0.00]    0.00    100.0     2.085
+  SA (EDD)              1.057   0.951      [0.73; 1.40]    4.02     36.7     0.044
+  SA (RCL)              1.475   1.319      [1.04; 1.95]    4.86     26.7     0.049
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.306
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.289
+
+Cenário 4 (n = 25 OPs, ótimo = R$ 41,040.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.000   0.000      [0.00; 0.00]    0.00    100.0    20.539
+  GRASP α=0,7           0.000   0.000      [0.00; 0.00]    0.00    100.0    46.021
+  SA (EDD)              8.209   5.422     [6.29; 10.10]   19.44     16.7     0.076
+  SA (RCL)              9.620   4.868     [8.01; 11.41]   25.66      3.3     0.076
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     1.019
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     1.186
+
+Cenário 5 (n = 20 OPs, ótimo = R$ 44,460.00)
+  Método              RPD méd      DP         IC95% méd     Máx  % ótimo  t méd(s)
+  GRASP α=0,3           0.000   0.000      [0.00; 0.00]    0.00    100.0     9.602
+  GRASP α=0,7           0.000   0.000      [0.00; 0.00]    0.00    100.0    15.736
+  SA (EDD)              4.368   3.986      [3.04; 5.82]   16.19     23.3     0.056
+  SA (RCL)              5.148   4.148      [3.74; 6.64]   16.19     20.0     0.064
+  Busca Tabu (EDD)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.941
+  Busca Tabu (RCL)      0.000   0.000      [0.00; 0.00]    0.00    100.0     0.884
+
+Global (150 execuções por método):
+  GRASP α=0,3        RPD médio  0.025% | ótimo em  98.0% | t médio    6.541s
+  GRASP α=0,7        RPD médio  0.000% | ótimo em 100.0% | t médio   12.998s
+  SA (EDD)           RPD médio  2.878% | ótimo em  47.3% | t médio    0.050s
+  SA (RCL)           RPD médio  3.449% | ótimo em  39.3% | t médio    0.053s
+  Busca Tabu (EDD)   RPD médio  0.000% | ótimo em 100.0% | t médio    0.487s
+  Busca Tabu (RCL)   RPD médio  0.000% | ótimo em 100.0% | t médio    0.503s
+
+==============================================================================
+3. PRESSUPOSTOS DA ANOVA PARAMÉTRICA
+==============================================================================
+Shapiro-Wilk: 8 de 9 células testáveis rejeitam a normalidade; 21 células são constantes (variância zero, normalidade impossível).
+  Cenário 1: Brown-Forsythe p = — (todas as execuções idênticas)
+  Cenário 2: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+  Cenário 3: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+  Cenário 4: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+  Cenário 5: Brown-Forsythe p = < 0,0001 (variâncias diferentes)
+Conclusão: pressupostos da ANOVA violados -> testes não paramétricos (Kruskal-Wallis, Dunn, Friedman).
+
+==============================================================================
+4. KRUSKAL-WALLIS + DUNN-HOLM POR CENÁRIO — resposta: RPD
+==============================================================================
+Cenário 1: todas as 180 execuções têm o mesmo valor -> não há o que testar (métodos empatados).
+Cenário 2: H(5) = 67.80; p = < 0,0001; ε² = 0.379 -> rejeita H0
+   Dunn-Holm: 8 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =  -4.24  p_Holm =    0,0002  A12 = 0.70 (médio) -> GRASP α=0,3 melhor
+     GRASP α=0,3       x SA (RCL)          z =  -5.69  p_Holm =  < 0,0001  A12 = 0.77 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,7       x SA (EDD)          z =  -4.24  p_Holm =    0,0002  A12 = 0.70 (médio) -> GRASP α=0,7 melhor
+     GRASP α=0,7       x SA (RCL)          z =  -5.69  p_Holm =  < 0,0001  A12 = 0.77 (grande) -> GRASP α=0,7 melhor
+     SA (EDD)          x Busca Tabu (EDD)  z =   4.24  p_Holm =    0,0002  A12 = 0.30 (médio) -> Busca Tabu (EDD) melhor
+     SA (EDD)          x Busca Tabu (RCL)  z =   4.24  p_Holm =    0,0002  A12 = 0.30 (médio) -> Busca Tabu (RCL) melhor
+     SA (RCL)          x Busca Tabu (EDD)  z =   5.69  p_Holm =  < 0,0001  A12 = 0.23 (grande) -> Busca Tabu (EDD) melhor
+     SA (RCL)          x Busca Tabu (RCL)  z =   5.69  p_Holm =  < 0,0001  A12 = 0.23 (grande) -> Busca Tabu (RCL) melhor
+Cenário 3: H(5) = 96.01; p = < 0,0001; ε² = 0.536 -> rejeita H0
+   Dunn-Holm: 8 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =  -4.90  p_Holm =  < 0,0001  A12 = 0.79 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,3       x SA (RCL)          z =  -5.86  p_Holm =  < 0,0001  A12 = 0.84 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,7       x SA (EDD)          z =  -5.66  p_Holm =  < 0,0001  A12 = 0.82 (grande) -> GRASP α=0,7 melhor
+     GRASP α=0,7       x SA (RCL)          z =  -6.61  p_Holm =  < 0,0001  A12 = 0.87 (grande) -> GRASP α=0,7 melhor
+     SA (EDD)          x Busca Tabu (EDD)  z =   5.66  p_Holm =  < 0,0001  A12 = 0.18 (grande) -> Busca Tabu (EDD) melhor
+     SA (EDD)          x Busca Tabu (RCL)  z =   5.66  p_Holm =  < 0,0001  A12 = 0.18 (grande) -> Busca Tabu (RCL) melhor
+     SA (RCL)          x Busca Tabu (EDD)  z =   6.61  p_Holm =  < 0,0001  A12 = 0.13 (grande) -> Busca Tabu (EDD) melhor
+     SA (RCL)          x Busca Tabu (RCL)  z =   6.61  p_Holm =  < 0,0001  A12 = 0.13 (grande) -> Busca Tabu (RCL) melhor
+Cenário 4: H(5) = 147.87; p = < 0,0001; ε² = 0.826 -> rejeita H0
+   Dunn-Holm: 8 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =  -7.00  p_Holm =  < 0,0001  A12 = 0.92 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,3       x SA (RCL)          z =  -7.86  p_Holm =  < 0,0001  A12 = 0.98 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,7       x SA (EDD)          z =  -7.00  p_Holm =  < 0,0001  A12 = 0.92 (grande) -> GRASP α=0,7 melhor
+     GRASP α=0,7       x SA (RCL)          z =  -7.86  p_Holm =  < 0,0001  A12 = 0.98 (grande) -> GRASP α=0,7 melhor
+     SA (EDD)          x Busca Tabu (EDD)  z =   7.00  p_Holm =  < 0,0001  A12 = 0.08 (grande) -> Busca Tabu (EDD) melhor
+     SA (EDD)          x Busca Tabu (RCL)  z =   7.00  p_Holm =  < 0,0001  A12 = 0.08 (grande) -> Busca Tabu (RCL) melhor
+     SA (RCL)          x Busca Tabu (EDD)  z =   7.86  p_Holm =  < 0,0001  A12 = 0.02 (grande) -> Busca Tabu (EDD) melhor
+     SA (RCL)          x Busca Tabu (RCL)  z =   7.86  p_Holm =  < 0,0001  A12 = 0.02 (grande) -> Busca Tabu (RCL) melhor
+Cenário 5: H(5) = 123.01; p = < 0,0001; ε² = 0.687 -> rejeita H0
+   Dunn-Holm: 8 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =  -6.53  p_Holm =  < 0,0001  A12 = 0.88 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,3       x SA (RCL)          z =  -7.04  p_Holm =  < 0,0001  A12 = 0.90 (grande) -> GRASP α=0,3 melhor
+     GRASP α=0,7       x SA (EDD)          z =  -6.53  p_Holm =  < 0,0001  A12 = 0.88 (grande) -> GRASP α=0,7 melhor
+     GRASP α=0,7       x SA (RCL)          z =  -7.04  p_Holm =  < 0,0001  A12 = 0.90 (grande) -> GRASP α=0,7 melhor
+     SA (EDD)          x Busca Tabu (EDD)  z =   6.53  p_Holm =  < 0,0001  A12 = 0.12 (grande) -> Busca Tabu (EDD) melhor
+     SA (EDD)          x Busca Tabu (RCL)  z =   6.53  p_Holm =  < 0,0001  A12 = 0.12 (grande) -> Busca Tabu (RCL) melhor
+     SA (RCL)          x Busca Tabu (EDD)  z =   7.04  p_Holm =  < 0,0001  A12 = 0.10 (grande) -> Busca Tabu (EDD) melhor
+     SA (RCL)          x Busca Tabu (RCL)  z =   7.04  p_Holm =  < 0,0001  A12 = 0.10 (grande) -> Busca Tabu (RCL) melhor
+
+==============================================================================
+5. TAXA DE ACERTO DO ÓTIMO (permutação global + Fisher exato par a par, Holm)
+==============================================================================
+Cenário 1: acertos {'GRASP_a0.3': 30, 'GRASP_a0.7': 30, 'SA_EDD': 30, 'SA_RCL': 30, 'BT_EDD': 30, 'BT_RCL': 30} -> todos iguais, nada a testar.
+Cenário 2: acertos/30 = GRASP α=0,3 30, GRASP α=0,7 30, SA (EDD) 18, SA (RCL) 14, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30 | χ² = 68.35, p (permutação) = < 0,0001
+     GRASP α=0,3       (30/30) x SA (EDD)          (18/30): p_Holm = 0,0014
+     GRASP α=0,3       (30/30) x SA (RCL)          (14/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (EDD)          (18/30): p_Holm = 0,0014
+     GRASP α=0,7       (30/30) x SA (RCL)          (14/30): p_Holm = < 0,0001
+     SA (EDD)          (18/30) x Busca Tabu (EDD)  (30/30): p_Holm = 0,0014
+     SA (EDD)          (18/30) x Busca Tabu (RCL)  (30/30): p_Holm = 0,0014
+     SA (RCL)          (14/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (14/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+Cenário 3: acertos/30 = GRASP α=0,3 27, GRASP α=0,7 30, SA (EDD) 11, SA (RCL) 8, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30 | χ² = 95.90, p (permutação) = < 0,0001
+     GRASP α=0,3       (27/30) x SA (EDD)          (11/30): p_Holm = 0,0003
+     GRASP α=0,3       (27/30) x SA (RCL)          (8/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (EDD)          (11/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (RCL)          (8/30): p_Holm = < 0,0001
+     SA (EDD)          (11/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (EDD)          (11/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (8/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (8/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+Cenário 4: acertos/30 = GRASP α=0,3 30, GRASP α=0,7 30, SA (EDD) 5, SA (RCL) 1, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30 | χ² = 155.56, p (permutação) = < 0,0001
+     GRASP α=0,3       (30/30) x SA (EDD)          (5/30): p_Holm = < 0,0001
+     GRASP α=0,3       (30/30) x SA (RCL)          (1/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (EDD)          (5/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (RCL)          (1/30): p_Holm = < 0,0001
+     SA (EDD)          (5/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (EDD)          (5/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (1/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (1/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+Cenário 5: acertos/30 = GRASP α=0,3 30, GRASP α=0,7 30, SA (EDD) 7, SA (RCL) 6, Busca Tabu (EDD) 30, Busca Tabu (RCL) 30 | χ² = 127.30, p (permutação) = < 0,0001
+     GRASP α=0,3       (30/30) x SA (EDD)          (7/30): p_Holm = < 0,0001
+     GRASP α=0,3       (30/30) x SA (RCL)          (6/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (EDD)          (7/30): p_Holm = < 0,0001
+     GRASP α=0,7       (30/30) x SA (RCL)          (6/30): p_Holm = < 0,0001
+     SA (EDD)          (7/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (EDD)          (7/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (6/30) x Busca Tabu (EDD)  (30/30): p_Holm = < 0,0001
+     SA (RCL)          (6/30) x Busca Tabu (RCL)  (30/30): p_Holm = < 0,0001
+
+==============================================================================
+6. KRUSKAL-WALLIS + DUNN-HOLM POR CENÁRIO — resposta: tempo (s)
+==============================================================================
+Cenário 1: H(5) = 164.34; p = < 0,0001; ε² = 0.918 -> rejeita H0
+   Dunn-Holm: 12 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =   3.16  p_Holm =    0,0064  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,3       x SA (RCL)          z =   3.54  p_Holm =    0,0020  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   7.98  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   7.64  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     GRASP α=0,7       x SA (EDD)          z =   5.38  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,7       x SA (RCL)          z =   5.76  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,7       x Busca Tabu (EDD)  z =  10.20  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,7       x Busca Tabu (RCL)  z =   9.86  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     SA (EDD)          x Busca Tabu (EDD)  z =   4.83  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     SA (EDD)          x Busca Tabu (RCL)  z =   4.48  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     SA (RCL)          x Busca Tabu (EDD)  z =   4.44  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =   4.09  p_Holm =    0,0003  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+Cenário 2: H(5) = 163.26; p = < 0,0001; ε² = 0.912 -> rejeita H0
+   Dunn-Holm: 12 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =   9.18  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,3       x SA (RCL)          z =   7.73  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   3.46  p_Holm =    0,0027  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   4.53  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     GRASP α=0,7       x SA (EDD)          z =  10.11  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,7       x SA (RCL)          z =   8.66  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,7       x Busca Tabu (EDD)  z =   4.39  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,7       x Busca Tabu (RCL)  z =   5.46  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     SA (EDD)          x Busca Tabu (EDD)  z =  -5.72  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (EDD)          x Busca Tabu (RCL)  z =  -4.65  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (RCL)          x Busca Tabu (EDD)  z =  -4.27  p_Holm =    0,0001  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =  -3.20  p_Holm =    0,0056  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+Cenário 3: H(5) = 165.74; p = < 0,0001; ε² = 0.926 -> rejeita H0
+   Dunn-Holm: 12 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =   8.33  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,3       x SA (RCL)          z =   7.28  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   2.98  p_Holm =    0,0115  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   3.71  p_Holm =    0,0012  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     GRASP α=0,7       x SA (EDD)          z =  10.56  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,7       x SA (RCL)          z =   9.51  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,7       x Busca Tabu (EDD)  z =   5.21  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,7       x Busca Tabu (RCL)  z =   5.94  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     SA (EDD)          x Busca Tabu (EDD)  z =  -5.35  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (EDD)          x Busca Tabu (RCL)  z =  -4.62  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (RCL)          x Busca Tabu (EDD)  z =  -4.30  p_Holm =    0,0001  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =  -3.57  p_Holm =    0,0018  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+Cenário 4: H(5) = 166.47; p = < 0,0001; ε² = 0.930 -> rejeita H0
+   Dunn-Holm: 12 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =   7.87  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,3       x SA (RCL)          z =   7.74  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   4.11  p_Holm =    0,0003  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   2.58  p_Holm =    0,0399  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     GRASP α=0,7       x SA (EDD)          z =  10.10  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,7       x SA (RCL)          z =   9.97  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,7       x Busca Tabu (EDD)  z =   6.34  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,7       x Busca Tabu (RCL)  z =   4.81  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     SA (EDD)          x Busca Tabu (EDD)  z =  -3.75  p_Holm =    0,0010  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (EDD)          x Busca Tabu (RCL)  z =  -5.29  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (RCL)          x Busca Tabu (EDD)  z =  -3.63  p_Holm =    0,0014  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =  -5.17  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+Cenário 5: H(5) = 167.90; p = < 0,0001; ε² = 0.938 -> rejeita H0
+   Dunn-Holm: 12 de 15 pares diferem (p ajustado < 0.05).
+     GRASP α=0,3       x SA (EDD)          z =   8.74  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,3       x SA (RCL)          z =   6.86  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,3       x Busca Tabu (EDD)  z =   3.08  p_Holm =    0,0082  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,3       x Busca Tabu (RCL)  z =   3.60  p_Holm =    0,0019  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     GRASP α=0,7       x SA (EDD)          z =  10.97  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (EDD) mais rápido
+     GRASP α=0,7       x SA (RCL)          z =   9.09  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> SA (RCL) mais rápido
+     GRASP α=0,7       x Busca Tabu (EDD)  z =   5.31  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (EDD) mais rápido
+     GRASP α=0,7       x Busca Tabu (RCL)  z =   5.83  p_Holm =  < 0,0001  A12 = 0.00 (grande) -> Busca Tabu (RCL) mais rápido
+     SA (EDD)          x Busca Tabu (EDD)  z =  -5.66  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (EDD)          x Busca Tabu (RCL)  z =  -5.14  p_Holm =  < 0,0001  A12 = 1.00 (grande) -> SA (EDD) mais rápido
+     SA (RCL)          x Busca Tabu (EDD)  z =  -3.78  p_Holm =    0,0011  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+     SA (RCL)          x Busca Tabu (RCL)  z =  -3.26  p_Holm =    0,0056  A12 = 1.00 (grande) -> SA (RCL) mais rápido
+
+==============================================================================
+7. FRIEDMAN GLOBAL (blocos = 5 cenários; resposta = RPD médio por cenário)
+==============================================================================
+Postos médios (1 = melhor): GRASP α=0,3 3.00, GRASP α=0,7 2.60, SA (EDD) 4.70, SA (RCL) 5.50, Busca Tabu (EDD) 2.60, Busca Tabu (RCL) 2.60
+Friedman χ²(5) = 19.151; p = 0,0018 | Iman-Davenport F(5,20) = 13.097; p = < 0,0001
+Nemenyi: q(0,05; k=6) = 2.850; diferença crítica CD = 3.372 postos
+Pares com |Δposto| > CD: 0
+Observação: com apenas N = 5 blocos o teste global tem baixo poder; a evidência principal são os testes por cenário (30 replicações por método).
+
+==============================================================================
+7. FRIEDMAN GLOBAL (blocos = 5 cenários; resposta = tempo médio (s) por cenário)
+==============================================================================
+Postos médios (1 = melhor): GRASP α=0,3 5.00, GRASP α=0,7 6.00, SA (EDD) 1.60, SA (RCL) 2.20, Busca Tabu (EDD) 3.20, Busca Tabu (RCL) 3.00
+Friedman χ²(5) = 20.200; p = 0,0011 | Iman-Davenport F(5,20) = 16.833; p = < 0,0001
+Nemenyi: q(0,05; k=6) = 2.850; diferença crítica CD = 3.372 postos
+Pares com |Δposto| > CD: 3 -> GRASP α=0,3 x SA (EDD) (3.40); GRASP α=0,7 x SA (EDD) (4.40); GRASP α=0,7 x SA (RCL) (3.80)
+Observação: com apenas N = 5 blocos o teste global tem baixo poder; a evidência principal são os testes por cenário (30 replicações por método).
+
+==============================================================================
+8. COMPARAÇÃO PAREADA: SA_RCL x BT_RCL (mesma solução inicial por semente)
+==============================================================================
+Cenário 1: BT melhor em 0, SA melhor em 0, empates 30; ΔRPD médio (SA − BT) = 0.000 p.p.; Wilcoxon p exato = — (aprox. normal —)
+Cenário 2: BT melhor em 16, SA melhor em 0, empates 14; ΔRPD médio (SA − BT) = 1.000 p.p.; Wilcoxon p exato = < 0,0001 (aprox. normal 0,0001)
+Cenário 3: BT melhor em 22, SA melhor em 0, empates 8; ΔRPD médio (SA − BT) = 1.475 p.p.; Wilcoxon p exato = < 0,0001 (aprox. normal < 0,0001)
+Cenário 4: BT melhor em 29, SA melhor em 0, empates 1; ΔRPD médio (SA − BT) = 9.620 p.p.; Wilcoxon p exato = < 0,0001 (aprox. normal < 0,0001)
+Cenário 5: BT melhor em 24, SA melhor em 0, empates 6; ΔRPD médio (SA − BT) = 5.148 p.p.; Wilcoxon p exato = < 0,0001 (aprox. normal < 0,0001)
+
+==============================================================================
+9. RESULTADOS JÁ OBTIDOS (1 execução por configuração) x DISTRIBUIÇÃO DAS 30 REPLICAÇÕES
+==============================================================================
+C1 Busca Tabu (EDD)  execução única R$   7,920.00 | 30 rep.: média R$   7,920.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C1 Busca Tabu (RCL)  execução única R$   7,920.00 | 30 rep.: média R$   7,920.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C1 GRASP α=0,3       execução única R$   7,920.00 | 30 rep.: média R$   7,920.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C1 GRASP α=0,7       execução única R$   7,920.00 | 30 rep.: média R$   7,920.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C1 SA (EDD)          execução única R$   7,920.00 | 30 rep.: média R$   7,920.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C1 SA (RCL)          execução única R$   7,920.00 | 30 rep.: média R$   7,920.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C2 Busca Tabu (EDD)  execução única R$  20,790.00 | 30 rep.: média R$  20,790.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C2 Busca Tabu (RCL)  execução única R$  20,790.00 | 30 rep.: média R$  20,790.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C2 GRASP α=0,3       execução única R$  20,790.00 | 30 rep.: média R$  20,790.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C2 GRASP α=0,7       execução única R$  20,790.00 | 30 rep.: média R$  20,790.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C2 SA (EDD)          execução única R$  20,790.00 | 30 rep.: média R$  20,947.00, ótimo em  60.0% | rep. melhores/iguais/piores:    0/  60/  40%
+C2 SA (RCL)          execução única R$  20,790.00 | 30 rep.: média R$  20,998.00, ótimo em  46.7% | rep. melhores/iguais/piores:    0/  47/  53%
+C3 Busca Tabu (EDD)  execução única R$  42,570.00 | 30 rep.: média R$  42,570.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C3 Busca Tabu (RCL)  execução única R$  42,570.00 | 30 rep.: média R$  42,570.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C3 GRASP α=0,3       execução única R$  42,570.00 | 30 rep.: média R$  42,624.00, ótimo em  90.0% | rep. melhores/iguais/piores:    0/  90/  10%
+C3 GRASP α=0,7       execução única R$  42,570.00 | 30 rep.: média R$  42,570.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C3 SA (EDD)          execução única R$  43,380.00 | 30 rep.: média R$  43,020.00, ótimo em  36.7% | rep. melhores/iguais/piores:   83/  13/   3%
+C3 SA (RCL)          execução única R$  43,470.00 | 30 rep.: média R$  43,198.00, ótimo em  26.7% | rep. melhores/iguais/piores:   83/   0/  17%
+C4 Busca Tabu (EDD)  execução única R$  41,040.00 | 30 rep.: média R$  41,040.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C4 Busca Tabu (RCL)  execução única R$  41,040.00 | 30 rep.: média R$  41,040.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C4 GRASP α=0,3       execução única R$  41,040.00 | 30 rep.: média R$  41,040.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C4 GRASP α=0,7       execução única R$  41,040.00 | 30 rep.: média R$  41,040.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C4 SA (EDD)          execução única R$  44,100.00 | 30 rep.: média R$  44,409.00, ótimo em  16.7% | rep. melhores/iguais/piores:   33/   0/  67%
+C4 SA (RCL)          execução única R$  46,590.00 | 30 rep.: média R$  44,988.00, ótimo em   3.3% | rep. melhores/iguais/piores:   90/   0/  10%
+C5 Busca Tabu (EDD)  execução única R$  44,460.00 | 30 rep.: média R$  44,460.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C5 Busca Tabu (RCL)  execução única R$  44,460.00 | 30 rep.: média R$  44,460.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C5 GRASP α=0,3       execução única R$  44,460.00 | 30 rep.: média R$  44,460.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C5 GRASP α=0,7       execução única R$  44,460.00 | 30 rep.: média R$  44,460.00, ótimo em 100.0% | rep. melhores/iguais/piores:    0/ 100/   0%
+C5 SA (EDD)          execução única R$  44,460.00 | 30 rep.: média R$  46,402.00, ótimo em  23.3% | rep. melhores/iguais/piores:    0/  23/  77%
+C5 SA (RCL)          execução única R$  48,150.00 | 30 rep.: média R$  46,749.00, ótimo em  20.0% | rep. melhores/iguais/piores:   77/   7/  17%

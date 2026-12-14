@@ -1,0 +1,33 @@
+=== CONSTRUÇÃO: ESTRATÉGIA A (EDD + SETUP | peso=5.0) ===
+Passo 1: Selecionada 1ª OP pelo menor Due Date: OP02 (Família F2, d_j = 18.0h)
+Passo 2: Adicionada OP OP05 (Família F2, Score = 25.00)
+Passo 3: Adicionada OP OP08 (Família F2, Score = 28.00)
+Passo 4: Adicionada OP OP01 (Família F1, Score = 39.50)
+Passo 5: Adicionada OP OP03 (Família F1, Score = 30.00)
+Passo 6: Adicionada OP OP07 (Família F1, Score = 35.00)
+Passo 7: Adicionada OP OP04 (Família F3, Score = 55.00)
+Passo 8: Adicionada OP OP06 (Família F3, Score = 45.00)
+
+=== META-HEURÍSTICA: BUSCA TABU (max_iter=400, max_sem_melhora=80, tenure~U[3,5], vizinhanças=insercao+swap+bloco) ===
+Custo Inicial: R$ 15300.00
+
+  [Iteração 0001] NOVO MELHOR (Swap: OP05(pos 1) <-> OP01(pos 3)): R$ 9540.00 (-R$ 5760.00)
+  [Iteração 0002] NOVO MELHOR (Inserção: OP07 pos 5 -> 0): R$ 7920.00 (-R$ 1620.00)
+  [Iteração 0050] Atual: R$ 9420.00 (Inserção: OP07 pos 4 -> 0) | Melhor global: R$ 7920.00 | 48 it. sem melhora
+
+Fim da Busca Tabu (max_iter_sem_melhora): Melhor custo = R$ 7920.00 | 82 iterações | melhor na iteração 2 | movimentos de piora aceitos: 44 | aspirações: 0 | iterações com todos os vizinhos tabu: 0 | vizinhos avaliados: 9184
+
+=================================================================
+RESUMO FINAL DA EXECUÇÃO:
+Cenário: cenario_1.csv
+Construtiva: Estratégia A (EDD + Setup)
+Refinamento: Busca Tabu (Inserção + Swap + Bloco)
+Custo Inicial: R$ 15300.00
+Custo Final: R$ 7920.00
+Redução %: 48.24%
+Tempo Execução: 0.0199 s
+Iterações: 9184
+Sequência: OP07 -> OP02 -> OP01 -> OP08 -> OP05 -> OP03 -> OP04 -> OP06
+Gráfico Gantt: /home/claude/projeto/teste/../resultados/cenario_1/gantt_cenario1_edd_busca_tabu.png
+Semente: 1
+=================================================================

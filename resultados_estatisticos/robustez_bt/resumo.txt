@@ -1,0 +1,43 @@
+==============================================================================
+(a) BUSCA TABU COM TEMPO LIMITADO (T/2 e T/4) x GRASP e SA COM T INTEIRO
+==============================================================================
+
+Cenário 3  (T = 0.315 s; GRASP/SA com T inteiro: GRASP_a0.3 9/30, GRASP_a0.7 18/30, SA_EDD 22/30, SA_RCL 23/30)
+  BT_EDD com 0.50T: ótimo 30/30 | RPD médio 0.000% | t mediano 0.159s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (9/30, p_Holm=0.0000), GRASP_a0.7 (18/30, p_Holm=0.0004), SA_EDD (22/30, p_Holm=0.0092), SA_RCL (23/30, p_Holm=0.0105)
+  BT_RCL com 0.50T: ótimo 30/30 | RPD médio 0.000% | t mediano 0.158s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (9/30, p_Holm=0.0000), GRASP_a0.7 (18/30, p_Holm=0.0004), SA_EDD (22/30, p_Holm=0.0092), SA_RCL (23/30, p_Holm=0.0105)
+  BT_EDD com 0.25T: ótimo 26/30 | RPD médio 0.153% | t mediano 0.080s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (9/30, p_Holm=0.0001)
+  BT_RCL com 0.25T: ótimo 29/30 | RPD médio 0.042% | t mediano 0.080s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (9/30, p_Holm=0.0000), GRASP_a0.7 (18/30, p_Holm=0.0032)
+
+Cenário 4  (T = 1.037 s; GRASP/SA com T inteiro: GRASP_a0.3 17/30, GRASP_a0.7 10/30, SA_EDD 18/30, SA_RCL 16/30)
+  BT_EDD com 0.50T: ótimo 30/30 | RPD médio 0.000% | t mediano 0.520s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (17/30, p_Holm=0.0001), GRASP_a0.7 (10/30, p_Holm=0.0000), SA_EDD (18/30, p_Holm=0.0001), SA_RCL (16/30, p_Holm=0.0001)
+  BT_RCL com 0.50T: ótimo 29/30 | RPD médio 0.261% | t mediano 0.521s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (17/30, p_Holm=0.0009), GRASP_a0.7 (10/30, p_Holm=0.0000), SA_EDD (18/30, p_Holm=0.0011), SA_RCL (16/30, p_Holm=0.0005)
+  BT_EDD com 0.25T: ótimo 30/30 | RPD médio 0.000% | t mediano 0.261s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.3 (17/30, p_Holm=0.0001), GRASP_a0.7 (10/30, p_Holm=0.0000), SA_EDD (18/30, p_Holm=0.0001), SA_RCL (16/30, p_Holm=0.0001)
+  BT_RCL com 0.25T: ótimo 23/30 | RPD médio 1.274% | t mediano 0.262s | paradas por tempo 30/30 | melhor que (Fisher-Holm): GRASP_a0.7 (10/30, p_Holm=0.0064)
+
+Cenário 5  (T = 0.882 s; GRASP/SA com T inteiro: GRASP_a0.3 24/30, GRASP_a0.7 20/30, SA_EDD 24/30, SA_RCL 23/30)
+  BT_EDD com 0.50T: ótimo 25/30 | RPD médio 0.749% | t mediano 0.443s | paradas por tempo 30/30 | melhor que (Fisher-Holm): nenhum com significância
+  BT_RCL com 0.50T: ótimo 27/30 | RPD médio 0.477% | t mediano 0.443s | paradas por tempo 30/30 | melhor que (Fisher-Holm): nenhum com significância
+  BT_EDD com 0.25T: ótimo 21/30 | RPD médio 1.901% | t mediano 0.222s | paradas por tempo 30/30 | melhor que (Fisher-Holm): nenhum com significância
+  BT_RCL com 0.25T: ótimo 19/30 | RPD médio 2.126% | t mediano 0.222s | paradas por tempo 30/30 | melhor que (Fisher-Holm): nenhum com significância
+
+==============================================================================
+(b) BUSCA TABU A PARTIR DE PERMUTAÇÕES ALEATÓRIAS (parâmetros padrão)
+==============================================================================
+Cenário 1: ótimo em 30/30 | RPD médio 0.000% (máx 0.00%) | soluções iniciais distintas 30 | custo inicial médio R$ 27,735 | t mediano 0.019s
+Cenário 2: ótimo em 30/30 | RPD médio 0.000% (máx 0.00%) | soluções iniciais distintas 30 | custo inicial médio R$ 92,072 | t mediano 0.126s
+Cenário 3: ótimo em 30/30 | RPD médio 0.000% (máx 0.00%) | soluções iniciais distintas 30 | custo inicial médio R$ 83,176 | t mediano 0.299s
+Cenário 4: ótimo em 30/30 | RPD médio 0.000% (máx 0.00%) | soluções iniciais distintas 30 | custo inicial médio R$ 291,228 | t mediano 1.200s
+Cenário 5: ótimo em 30/30 | RPD médio 0.000% (máx 0.00%) | soluções iniciais distintas 29 | custo inicial médio R$ 238,999 | t mediano 0.892s
+Total: 150/150 no ótimo
+
+==============================================================================
+(c) TRAJETÓRIAS DISTINTAS EM 30 SEMENTES (experimento principal)
+==============================================================================
+cenario      1   2   3   4   5
+metodo                        
+GRASP_a0.3  30  30  30  30  30
+GRASP_a0.7  30  30  30  30  30
+SA_EDD       2   4   8  24  19
+SA_RCL      24  30  30  30  30
+BT_EDD       1  21  16   1  20
+BT_RCL      19  30  30  30  30
